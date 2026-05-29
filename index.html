@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiyu · Ton record de déconnexion</title>
+<meta name="description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kiyu.now">
+<meta property="og:title" content="Kiyu · Ton record de déconnexion">
+<meta property="og:description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<meta property="og:image" content="https://kiyu.now/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kiyu · Ton record de déconnexion">
+<meta name="twitter:description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white:  #FFFFFF;
+  --fg:     #0A0A0A;
+  --mid:    #545454;
+  --soft:   #9A9A9A;
+  --mute:   #C8C8C8;
+  --line:   #E8E8E6;
+  --card:   #F4F4F2;
+  --green:  #34C759;
+  --g-l:    #E8F9EE;
+  --g-d:    #1A6B37;
+  --gold:   #B8880C;
+  --blue:   #A0C4DC;
+  --sans:   'Inter', system-ui, sans-serif;
+  --serif:  'DM Serif Display', Georgia, serif;
+}
+
+html { scroll-behavior: auto; overflow-x: clip; width: 100%; }
+body {
+  background: var(--white); color: var(--fg);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip; width: 100%;
+}
+/* Responsive safety net: nothing should ever exceed viewport */
+img, svg, video, iframe { max-width: 100%; height: auto; }
+section, nav, footer, header, main { max-width: 100vw; }
+a { color: inherit; text-decoration: none; }
+
+/* ── GRAIN ──────────────────────────────────────────────────────────────────── */
+.grain {
+  position: fixed; inset: 0; z-index: 9000;
+  width: 100%; height: 100%;
+  pointer-events: none; opacity: .038;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 250px 250px;
+  animation: grain .35s steps(1) infinite;
+}
+@keyframes grain {
+  0%  { background-position: 0 0; }      10% { background-position: -5px -8px; }
+  20% { background-position: 8px 3px; }  30% { background-position: -3px 10px; }
+  40% { background-position: 5px -3px; } 50% { background-position: -8px 5px; }
+  60% { background-position: 3px 8px; }  70% { background-position: 8px -5px; }
+  80% { background-position: -3px 3px; } 90% { background-position: -5px -3px; }
+}
+
+/* ── NAV ────────────────────────────────────────────────────────────────────── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 54px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 44px;
+  border-bottom: 1px solid transparent;
+  transition: background .35s, border-color .35s;
+}
+.nav.scrolled {
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-color: var(--line);
+}
+.nav-logo { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; display: flex; align-items: center; gap: 7px; }
+.nav-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); animation: breathe 3s ease-in-out infinite; }
+@keyframes breathe { 0%,100%{opacity:1} 50%{opacity:.3} }
+.nav-cta {
+  padding: 8px 20px; border-radius: 100px;
+  background: var(--fg); color: var(--white);
+  font-size: 12px; font-weight: 500; letter-spacing: .02em;
+  border: none; cursor: pointer; font-family: var(--sans);
+  transition: opacity .2s, transform .15s;
+}
+.nav-cta:hover { opacity: .8; transform: translateY(-1px); }
+
+/* ── HERO ───────────────────────────────────────────────────────────────────── */
+.hero {
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 110px 40px 80px;
+}
+.hero-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-bottom: 36px; }
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(60px, 9.5vw, 112px);
+  font-weight: 400; font-style: italic;
+  line-height: .93; letter-spacing: -.02em;
+  color: var(--fg); margin-bottom: 30px;
+  width: 100%; word-break: break-word;
+}
+.hero-h1 .sans { display: block; font-family: var(--sans); font-style: normal; font-weight: 300; letter-spacing: -.05em; font-size: .52em; }
+.hero-sub { font-size: clamp(14px, 1.5vw, 16px); font-weight: 400; color: var(--soft); line-height: 1.75; max-width: 380px; margin: 0 auto 44px; }
+.dl-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.dl {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 12px 22px; border-radius: 13px;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  font-family: var(--sans); transition: all .22s;
+}
+.dl.dk { background: var(--fg); color: var(--white); border: none; }
+.dl.dk:hover { opacity: .82; transform: translateY(-1px); }
+.dl.lt { background: var(--white); color: var(--fg); border: 1.5px solid var(--line); }
+.dl.lt:hover { border-color: #aaa; transform: translateY(-1px); }
+.dl-ico { display: flex; align-items: center; justify-content: center; }
+.dl-ico svg { display: block; }
+.dl-txt { text-align: left; }
+.dl-sm { font-size: 9px; opacity: .5; letter-spacing: .06em; display: block; }
+.dl-nm { font-size: 14px; font-weight: 600; display: block; line-height: 1.15; }
+.hero-proof { font-size: 11px; color: var(--mute); letter-spacing: .04em; margin-bottom: 72px; }
+.hero-proof b { color: var(--soft); font-weight: 500; }
+
+/* Hero phone */
+.hero-phone-wrap { perspective: 1400px; display: flex; justify-content: center; width: 100%; }
+.hero-phone { width: 264px; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.23,1,.32,1); margin: 0 auto; }
+.hero-phone .iphone-frame:hover { transform: none !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.09),0 32px 72px rgba(0,0,0,.16),0 6px 16px rgba(0,0,0,.09); }
+.hero-phone .iphone-screen { aspect-ratio: 9/19.5; }
+
+/* Mascot breathing */
+@keyframes m-breathe { 0%,100%{transform:scale(1)} 50%{transform:scale(1.045)} }
+@keyframes m-blink { 0%,87%,95%,100%{transform:scaleY(1)} 91%{transform:scaleY(.06)} }
+.hsc-mascot { animation: m-breathe 3.8s ease-in-out infinite; }
+.hsc-eye { animation: m-blink 4.5s ease-in-out infinite; }
+.hsc-eye:last-child { animation-delay: .06s; }
+
+/* Hero screen content */
+.hsc-tag { text-align:center; font-size:8px; font-weight:700; letter-spacing:.18em; color:var(--soft); margin-bottom:8px; }
+.hsc-mascot { width:64px; height:64px; border-radius:50%; margin:0 auto 10px; background:radial-gradient(circle at 36% 28%,#C8DFF0,#8AB4D0); box-shadow:0 4px 24px rgba(138,180,208,.4),0 0 0 9px rgba(138,180,208,.08); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+.hsc-eyes { display:flex; gap:9px; }
+.hsc-eye { width:9px; height:9px; border-radius:50%; background:#2E6080; display:block; transform-origin:center; }
+.hsc-mo { width:12px; height:5px; border-radius:0 0 5px 5px; border:1.5px solid #2E6080; border-top:none; }
+.hsc-score { text-align:center; font-size:48px; font-weight:300; letter-spacing:-.04em; line-height:1; color:var(--fg); margin-bottom:2px; font-variant-numeric:tabular-nums; }
+.hsc-label { text-align:center; font-size:8px; font-weight:700; letter-spacing:.15em; color:var(--soft); margin-bottom:14px; }
+.hsc-sep { height:1px; background:var(--line); margin:0 0 10px; }
+.hsc-rows { display:flex; flex-direction:column; gap:1px; }
+.hsc-row { display:flex; align-items:center; padding:5px 8px; border-radius:7px; }
+.hsc-row.now { background:var(--card); }
+.hsc-d { font-size:8px; font-weight:700; letter-spacing:.04em; color:var(--soft); width:28px; }
+.hsc-row.now .hsc-d { color:var(--fg); }
+.hsc-bar { flex:1; height:3px; background:var(--line); border-radius:2px; margin:0 8px; overflow:hidden; }
+.hsc-fill { height:100%; border-radius:2px; background:#C4C4C4; }
+.hsc-row.now .hsc-fill { background:var(--blue); }
+.hsc-v { font-size:12px; font-weight:300; color:var(--soft); width:34px; text-align:right; letter-spacing:-.02em; }
+.hsc-row.now .hsc-v { font-weight:500; color:var(--fg); }
+
+/* ── NUMBERS MONUMENTALE ─────────────────────────────────────────────────────── */
+.nm-sec { border-top: 1px solid var(--line); overflow: hidden; }
+.nm-row {
+  display: flex; align-items: center; gap: 28px;
+  padding: 0 48px; border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.nm-row:last-child { border-bottom: none; }
+.nm-num-wrap { display: flex; align-items: baseline; gap: 12px; flex-shrink: 0; padding: 20px 0; }
+.nm-big {
+  font-size: clamp(88px, 13vw, 160px);
+  font-weight: 300; letter-spacing: -.06em; line-height: .9;
+  color: var(--fg); font-variant-numeric: tabular-nums;
+}
+.nm-unit {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(20px, 2.5vw, 36px);
+  color: var(--soft); padding-bottom: 8px;
+}
+.nm-info { margin-left: auto; text-align: right; padding: 16px 0; }
+.nm-desc { font-size: 14px; color: var(--mid); line-height: 1.7; max-width: 220px; }
+.nm-src { font-size: 10px; color: var(--mute); margin-top: 8px; font-weight: 500; letter-spacing: .05em; }
+
+/* ── HOW ────────────────────────────────────────────────────────────────────── */
+.how { max-width: 860px; margin: 0 auto; padding: 128px 44px; }
+.how-head { margin-bottom: 72px; }
+.sec-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--soft); margin-bottom: 20px; }
+.sec-h2 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(36px, 5vw, 56px); line-height: 1.06; letter-spacing: -.01em; color: var(--fg); }
+.sec-h2 b { font-style: normal; font-family: var(--sans); font-weight: 300; letter-spacing: -.04em; }
+.steps { display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 80px 1fr; padding: 36px 0; border-top: 1px solid var(--line); gap: 32px; align-items: start; }
+.step:last-child { border-bottom: 1px solid var(--line); }
+.step-n { font-family: var(--serif); font-style: italic; font-size: 44px; font-weight: 400; line-height: 1; color: var(--line); letter-spacing: -.02em; padding-top: 4px; }
+.step-content h3 { font-size: 20px; font-weight: 600; letter-spacing: -.025em; margin-bottom: 10px; }
+.step-content p { font-size: 15px; color: var(--mid); line-height: 1.75; }
+
+/* ── MASCOT INTERACTIVE ──────────────────────────────────────────────────────── */
+.mi-sec { border-top: 1px solid var(--line); padding: 120px 44px; text-align: center; }
+.mi-inner { max-width: 560px; margin: 0 auto; }
+.mi-stage { margin: 72px 0 56px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.mi-orb-wrap { position: relative; }
+.mi-orb {
+  width: 128px; height: 128px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+  animation: m-breathe 3.5s ease-in-out infinite;
+  transition: background .5s cubic-bezier(.23,1,.32,1), box-shadow .5s cubic-bezier(.23,1,.32,1);
+}
+.mi-eyes { display: flex; gap: 14px; }
+.mi-eye {
+  border-radius: 50%;
+  transition: width .3s, height .3s, border-radius .3s, background .35s;
+}
+.mi-mouth { border-radius: 0 0 99px 99px; border: 2.5px solid; border-top: none; transition: all .35s; }
+.mi-crown-wrap { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); opacity: 0; transition: opacity .4s; pointer-events: none; }
+.mi-crown-wrap.show { opacity: 1; }
+.mi-info-name { font-size: 36px; font-weight: 300; letter-spacing: -.04em; color: var(--fg); transition: opacity .2s; }
+.mi-info-dur { font-size: 13px; color: var(--soft); letter-spacing: .08em; font-weight: 500; margin-top: 4px; }
+
+/* Slider */
+.mi-slider-wrap { margin-top: 8px; }
+.mi-slider {
+  -webkit-appearance: none; width: 100%; height: 3px; border-radius: 2px;
+  outline: none; cursor: pointer; margin-bottom: 14px;
+  background: linear-gradient(to right, var(--fg) 0%, var(--fg) var(--pct,72%), var(--line) var(--pct,72%), var(--line) 100%);
+}
+.mi-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--fg); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  transition: transform .12s;
+}
+.mi-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+.mi-scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--mute); letter-spacing: .05em; font-weight: 600; }
+
+/* ── STICKY PHONES ───────────────────────────────────────────────────────────── */
+.sticky-sec { border-top: 1px solid var(--line); }
+.sticky-inner { display: grid; grid-template-columns: 1fr 1fr; max-width: 1100px; margin: 0 auto; }
+.sticky-panels { }
+.sticky-panel {
+  min-height: 90vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 72px 80px 44px;
+  border-bottom: 1px solid var(--line);
+  opacity: .25; transition: opacity .5s ease;
+}
+.sticky-panel:last-child { border-bottom: none; }
+.sticky-panel.active { opacity: 1; }
+.sp-n { font-size: 10px; font-weight: 600; letter-spacing: .2em; color: var(--soft); text-transform: uppercase; margin-bottom: 20px; }
+.sp-title { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(30px, 3.5vw, 44px); line-height: 1.1; letter-spacing: -.01em; color: var(--fg); margin-bottom: 16px; }
+.sp-desc { font-size: 15px; color: var(--mid); line-height: 1.8; max-width: 340px; }
+
+.sticky-phone-col { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 44px 40px 0; }
+.sticky-phone-frame { width: 232px; }
+.sticky-phone-frame .iphone-frame:hover { transform: none !important; }
+.sticky-phone-frame .iphone-screen { aspect-ratio: 9/19.5; position: relative; overflow: hidden; }
+.sp-sc { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--white); opacity: 0; transition: opacity .45s cubic-bezier(.23,1,.32,1); overflow: hidden; }
+.sp-sc.active { opacity: 1; }
+
+/* ── iPhone frame ────────────────────────────────────────────────────────────── */
+.iphone-frame {
+  position: relative; width: 100%;
+  background: linear-gradient(155deg, #EAEAEA 0%, #D2D2D2 100%);
+  border-radius: 44px; padding: 9px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.09),0 24px 56px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.07);
+  transition: transform .35s cubic-bezier(.23,1,.32,1), box-shadow .35s;
+}
+.iphone-frame:hover { transform: translateY(-6px); box-shadow: inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.09),0 40px 80px rgba(0,0,0,.18),0 8px 20px rgba(0,0,0,.09); }
+.iphone-frame::before { content:''; position:absolute; right:-3px; top:22%; width:3px; height:12%; background:linear-gradient(180deg,#DEDEDE,#C6C6C6); border-radius:0 2.5px 2.5px 0; }
+.iphone-frame::after { content:''; position:absolute; left:-3px; top:15%; width:3px; height:4.5%; background:linear-gradient(180deg,#DEDEDE,#C6C6C6); border-radius:2.5px 0 0 2.5px; box-shadow:0 38px 0 #D0D0D0,0 76px 0 #D0D0D0; }
+.iphone-screen { background:var(--white); border-radius:36px; overflow:hidden; display:flex; flex-direction:column; aspect-ratio:9/19.5; }
+
+/* Status bar + island */
+.sc-status { display:flex; justify-content:space-between; align-items:center; padding:11px 18px 0; flex-shrink:0; }
+.sc-time { font-size:11px; font-weight:600; letter-spacing:-.02em; color:var(--fg); }
+.sc-icons { display:flex; align-items:center; gap:5px; }
+.sc-signal { display:flex; align-items:flex-end; gap:1.5px; }
+.sc-bar { width:3px; border-radius:1px; background:var(--fg); }
+.sc-wifi { width:10px; height:8px; border-radius:2px 2px 0 0; border:1.5px solid var(--fg); border-bottom:none; position:relative; }
+.sc-wifi::after { content:''; position:absolute; bottom:-2px; left:50%; transform:translateX(-50%); width:3px; height:3px; border-radius:50%; background:var(--fg); }
+.sc-batt { width:19px; height:10px; border:1.5px solid var(--fg); border-radius:2.5px; position:relative; display:flex; align-items:center; padding:1.5px; }
+.sc-batt::after { content:''; position:absolute; right:-3px; top:50%; transform:translateY(-50%); width:2px; height:5px; background:var(--fg); border-radius:0 1px 1px 0; }
+.sc-batt-fill { flex:1; background:var(--fg); border-radius:1px; height:100%; }
+.sc-island { width:88px; height:26px; border-radius:100px; background:var(--fg); margin:6px auto 0; flex-shrink:0; }
+.sc-body { flex:1; padding:14px 18px 8px; min-height:0; overflow:hidden; }
+.sc-eyebrow { font-size:9px; font-weight:700; letter-spacing:.16em; color:var(--soft); margin-bottom:12px; }
+
+/* Screen 1 – Mon Kiyu */
+.sc-mascot { width:52px; height:52px; border-radius:50%; margin:0 auto 12px; background:radial-gradient(circle at 36% 28%,#C8DFF0,#8AB4D0); box-shadow:0 4px 16px rgba(138,180,208,.35); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+.sc-m-eyes { display:flex; gap:7px; }
+.sc-m-eye { width:7px; height:7px; border-radius:50%; background:#2E6080; }
+.sc-m-mo { width:10px; height:4px; border-radius:0 0 4px 4px; border:1.5px solid #2E6080; border-top:none; }
+.sc-score { text-align:center; font-size:44px; font-weight:300; letter-spacing:-.04em; color:var(--fg); line-height:1; margin-bottom:2px; }
+.sc-score-sub { text-align:center; font-size:8px; font-weight:700; letter-spacing:.14em; color:var(--soft); margin-bottom:12px; }
+.sc-hist { display:flex; flex-direction:column; }
+.sc-row { display:flex; align-items:center; padding:5px 6px; border-radius:7px; }
+.sc-row.today { background:var(--card); }
+.sc-row-d { font-size:8px; font-weight:600; color:var(--soft); width:30px; }
+.sc-row.today .sc-row-d { color:var(--fg); font-weight:700; }
+.sc-row-bar { flex:1; height:3px; background:var(--line); border-radius:2px; margin:0 6px; overflow:hidden; }
+.sc-row-fill { height:100%; border-radius:2px; background:#C8C8C8; }
+.sc-row.today .sc-row-fill { background:var(--blue); }
+.sc-row-v { font-size:12px; font-weight:300; color:var(--soft); letter-spacing:-.02em; width:34px; text-align:right; }
+.sc-row.today .sc-row-v { font-weight:500; color:var(--fg); }
+
+/* Screen 2 – Défis */
+.sc-rank-big { font-size:50px; font-weight:300; letter-spacing:-.04em; color:var(--fg); line-height:1; margin-bottom:3px; }
+.sc-rank-sub { font-size:10px; color:var(--soft); margin-bottom:12px; }
+.sc-tabs { display:flex; gap:6px; margin-bottom:12px; }
+.sc-tab { padding:5px 12px; border-radius:100px; font-size:9px; font-weight:600; color:var(--soft); background:var(--card); }
+.sc-tab.on { background:var(--fg); color:var(--white); }
+.sc-rnk { display:flex; align-items:center; gap:10px; padding:7px 0; border-bottom:1px solid rgba(0,0,0,.04); }
+.sc-rnk-n { font-size:12px; font-weight:300; color:var(--soft); width:16px; }
+.sc-rnk-name { flex:1; font-size:13px; color:var(--mid); }
+.sc-rnk-val { font-size:13px; font-weight:300; color:var(--fg); letter-spacing:-.02em; }
+.sc-rnk.me .sc-rnk-n { font-weight:600; color:var(--fg); }
+.sc-rnk.me .sc-rnk-name { font-weight:600; color:var(--fg); }
+
+/* Screen 3 – Profil */
+.sc-av { width:60px; height:60px; border-radius:50%; margin:0 auto 10px; background:radial-gradient(circle at 36% 28%,#9ED4A8,#5AAE6E); box-shadow:0 4px 16px rgba(90,174,110,.3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; }
+.sc-av-eye { width:9px; height:4px; border-radius:4px 4px 0 0; background:#1E5C2A; }
+.sc-av-mo { width:13px; height:6px; border-radius:0 0 6px 6px; border:2px solid #1E5C2A; border-top:none; }
+.sc-pseudo { text-align:center; font-size:17px; font-weight:700; margin-bottom:3px; }
+.sc-rank-info { text-align:center; font-size:11px; color:var(--soft); margin-bottom:12px; }
+.sc-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; margin-bottom:10px; }
+.sc-stat { background:var(--card); border-radius:10px; padding:10px 6px; text-align:center; }
+.sc-stat .v { font-size:14px; font-weight:600; }
+.sc-stat .l { font-size:9px; color:var(--soft); margin-top:2px; }
+.sc-item { display:flex; align-items:center; justify-content:space-between; padding:9px 10px; background:var(--card); border-radius:10px; font-size:12px; color:var(--mid); margin-bottom:5px; }
+
+/* Bottom nav (shared) */
+.sc-nav { display:flex; border-top:1px solid var(--line); padding:10px 0 22px; margin-top:auto; flex-shrink:0; }
+.sc-nav-item { flex:1; text-align:center; }
+.sc-nav-ico { display:flex; align-items:center; justify-content:center; height:18px; margin-bottom:3px; }
+.sc-nav-ico svg { display:block; }
+.sc-nav-lbl { font-size:8px; color:var(--soft); }
+.sc-nav-item.on .sc-nav-lbl { color:var(--fg); font-weight:700; }
+
+/* ── PULL QUOTE ──────────────────────────────────────────────────────────────── */
+.quote-sec { border-top:1px solid var(--line); padding:120px 44px; text-align:center; }
+.quote-inner { max-width:680px; margin:0 auto; }
+.quote-mark { font-family:var(--serif); font-style:italic; font-size:120px; line-height:.5; color:var(--line); display:block; margin-bottom:24px; }
+.quote-text { font-family:var(--serif); font-style:italic; font-size:clamp(22px,3vw,32px); font-weight:400; color:var(--fg); line-height:1.45; letter-spacing:-.01em; margin-bottom:36px; }
+.quote-author { display:flex; align-items:center; justify-content:center; gap:12px; }
+.quote-av { width:36px; height:36px; border-radius:50%; overflow:hidden; }
+.quote-av svg { display:block; }
+.quote-name { font-size:14px; font-weight:600; }
+.quote-meta { font-size:12px; color:var(--soft); }
+
+/* ── FAQ ─────────────────────────────────────────────────────────────────────── */
+.faq-sec { border-top:1px solid var(--line); }
+.faq-inner { max-width:720px; margin:0 auto; padding:100px 44px; }
+.faq { display:flex; flex-direction:column; }
+.faq-item { border-bottom:1px solid var(--line); }
+.faq-q { padding:22px 0; font-size:16px; font-weight:500; letter-spacing:-.01em; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; transition:color .2s; user-select:none; }
+.faq-q:hover { color:var(--mid); }
+.faq-ico { color:var(--mute); font-size:20px; font-weight:300; transition:transform .3s; flex-shrink:0; line-height:1; }
+.faq-item.open .faq-ico { transform:rotate(45deg); }
+.faq-a { font-size:14px; color:var(--mid); line-height:1.85; max-height:0; overflow:hidden; transition:max-height .35s ease, padding-bottom .35s ease; }
+.faq-item.open .faq-a { max-height:300px; padding-bottom:22px; }
+
+/* ── CTA ─────────────────────────────────────────────────────────────────────── */
+.cta-sec { border-top:1px solid var(--line); padding:160px 44px; text-align:center; background:var(--fg); }
+.cta-h { font-family:var(--serif); font-style:italic; font-weight:400; font-size:clamp(48px,7vw,88px); line-height:.96; letter-spacing:-.02em; color:var(--white); margin-bottom:20px; }
+.cta-h .sans { display:block; font-family:var(--sans); font-style:normal; font-weight:300; letter-spacing:-.05em; }
+.cta-sub { font-size:16px; color:rgba(255,255,255,.4); margin-bottom:52px; }
+.cta-dl .dl.lt { border-color:rgba(255,255,255,.18); color:var(--white); background:transparent; }
+.cta-dl .dl.lt:hover { border-color:rgba(255,255,255,.45); }
+.cta-dl .dl.dk { background:var(--white); color:var(--fg); }
+.cta-note { font-size:11px; color:rgba(255,255,255,.2); margin-top:24px; letter-spacing:.06em; }
+
+/* ── FOOTER ──────────────────────────────────────────────────────────────────── */
+.footer { background:var(--fg); border-top:1px solid rgba(255,255,255,.06); padding:28px 44px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.foot-logo { font-size:11px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.35); display:flex; align-items:center; gap:7px; }
+.foot-links { display:flex; gap:24px; }
+.foot-links a { font-size:12px; color:rgba(255,255,255,.3); transition:color .2s; }
+.foot-links a:hover { color:rgba(255,255,255,.65); }
+.foot-copy { font-size:11px; color:rgba(255,255,255,.2); }
+
+/* ── MODAL ───────────────────────────────────────────────────────────────────── */
+.modal-bd {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-bd.open { opacity: 1; pointer-events: all; }
+.modal-card {
+  background: var(--white); border-radius: 24px;
+  padding: 44px 40px; width: calc(100% - 40px); max-width: 420px; margin: 20px 0;
+  position: relative; text-align: center;
+  transform: translateY(16px) scale(.97);
+  transition: transform .35s cubic-bezier(.23,1,.32,1);
+  box-shadow: 0 32px 80px rgba(0,0,0,.18), 0 4px 16px rgba(0,0,0,.08);
+}
+.modal-bd.open .modal-card { transform: none; }
+.modal-x {
+  position: absolute; top: 14px; right: 14px;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--card); border: none; cursor: pointer;
+  font-size: 13px; color: var(--soft); display: flex; align-items: center; justify-content: center;
+  transition: background .2s; font-family: var(--sans);
+}
+.modal-x:hover { background: var(--line); }
+.modal-orb {
+  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 22px;
+  background: radial-gradient(circle at 36% 28%, #88D898, #44B060);
+  box-shadow: 0 4px 20px rgba(68,176,96,.3);
+  animation: m-breathe 3.5s ease-in-out infinite;
+}
+.modal-title { font-size: 21px; font-weight: 600; letter-spacing: -.025em; margin-bottom: 8px; }
+.modal-sub { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 26px; }
+.modal-form { display: flex; flex-direction: column; gap: 10px; }
+.modal-input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--line); border-radius: 12px;
+  font-size: 14px; font-family: var(--sans); outline: none;
+  color: var(--fg); transition: border-color .2s; text-align: left;
+}
+.modal-input:focus { border-color: var(--fg); }
+.modal-input::placeholder { color: var(--mute); }
+.modal-btn {
+  width: 100%; padding: 13px;
+  border-radius: 12px; background: var(--fg); color: var(--white);
+  border: none; font-size: 14px; font-weight: 500;
+  cursor: pointer; font-family: var(--sans); transition: opacity .2s;
+}
+.modal-btn:hover { opacity: .82; }
+.modal-ok { display: none; color: var(--green); font-size: 14px; font-weight: 500; margin-top: 6px; }
+.modal-note { font-size: 11px; color: var(--mute); margin-top: 16px; letter-spacing: .03em; }
+
+/* ── HERO CTA ────────────────────────────────────────────────────────────────── */
+.hero-cta-btn {
+  padding: 15px 40px; border-radius: 100px;
+  background: var(--fg); color: var(--white);
+  border: none; font-size: 15px; font-weight: 500;
+  cursor: pointer; font-family: var(--sans); margin-bottom: 18px;
+  transition: opacity .2s, transform .15s;
+}
+.hero-cta-btn:hover { opacity: .84; transform: translateY(-1px); }
+
+/* ── CTA FORM ────────────────────────────────────────────────────────────────── */
+.cta-form { max-width: 380px; margin: 0 auto 24px; }
+.cta-wl-row { display: flex; gap: 8px; }
+.cta-wl-input {
+  flex: 1; padding: 13px 18px;
+  background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.15);
+  border-radius: 13px; font-size: 14px; font-family: var(--sans);
+  color: var(--white); outline: none; transition: border-color .2s;
+}
+.cta-wl-input:focus { border-color: rgba(255,255,255,.4); }
+.cta-wl-input::placeholder { color: rgba(255,255,255,.3); }
+.cta-wl-btn {
+  padding: 13px 22px; border-radius: 13px;
+  background: var(--white); color: var(--fg);
+  border: none; font-size: 13px; font-weight: 600;
+  cursor: pointer; font-family: var(--sans); white-space: nowrap;
+  transition: opacity .2s;
+}
+.cta-wl-btn:hover { opacity: .88; }
+.cta-wl-ok { display: none; color: rgba(255,255,255,.65); font-size: 14px; margin-top: 14px; }
+
+/* ── STAT BAND ───────────────────────────────────────────────────────────────── */
+.stat-band { background: var(--fg); padding: 100px 44px; text-align: center; border-top: 1px solid rgba(255,255,255,.06); }
+.stat-band-inner { max-width: 680px; margin: 0 auto; }
+.sb-pre { font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 32px; }
+.sb-num {
+  font-size: clamp(96px, 15vw, 168px);
+  font-weight: 300; letter-spacing: -.06em; line-height: .9;
+  color: var(--white); margin-bottom: 28px; font-variant-numeric: tabular-nums;
+}
+.sb-num em { font-style: normal; font-size: 45%; vertical-align: super; letter-spacing: -.02em; color: rgba(255,255,255,.5); }
+.sb-text { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 2.5vw, 26px); color: rgba(255,255,255,.45); line-height: 1.55; }
+.sb-src { font-size: 10px; color: rgba(255,255,255,.18); margin-top: 20px; letter-spacing: .07em; }
+
+/* ── REVEAL ──────────────────────────────────────────────────────────────────── */
+.r { opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+.r.d1{transition-delay:.08s}.r.d2{transition-delay:.16s}.r.d3{transition-delay:.24s}
+.r.in { opacity:1; transform:none; }
+
+/* ── RESPONSIVE ──────────────────────────────────────────────────────────────── */
+@media(max-width:960px){
+  .sticky-inner { grid-template-columns:1fr; }
+  .sticky-phone-col { display:none; }
+  .sticky-panel { opacity:1; min-height:auto; padding:48px 24px; }
+  .nm-row { padding:0 24px; }
+  .nm-big { font-size:clamp(72px,18vw,100px); }
+  .sp-mobile-phone { display: block; width: 224px; margin: 32px auto 8px; }
+  .sp-mobile-phone .iphone-frame { width: 100%; }
+  .sp-mobile-phone .iphone-screen { aspect-ratio: 9/19.5; position: relative; overflow: hidden; }
+  .sp-mobile-phone .sp-sc { position: absolute; inset: 0; opacity: 1 !important; display: flex; flex-direction: column; background: var(--white); }
+}
+.sp-mobile-phone { display: none; }
+@media(max-width:680px){
+  .nm-row { flex-direction:column; align-items:flex-start; padding:16px 24px; gap:4px; }
+  .nm-num-wrap { padding:8px 0 0; flex-shrink:1; }
+  .nm-big { font-size:clamp(56px,16vw,80px); }
+  .nm-unit { display:none; }
+}
+@media(max-width:680px){
+  .nav{padding:0 20px}
+  .hero{padding:88px 20px 64px;width:100vw;max-width:100vw;box-sizing:border-box}
+  .hero-h1{font-size:clamp(52px,14vw,80px);max-width:100%}
+  .hero-sub{max-width:100%!important;width:100%;padding:0 4px;box-sizing:border-box}
+  .hero-proof{max-width:100%;width:100%;padding:0 4px;box-sizing:border-box}
+  .cta-h{font-size:clamp(24px,7vw,40px);width:100%;word-break:break-word;overflow-wrap:anywhere}
+  .cta-h .sans{overflow-wrap:anywhere;word-break:break-word;display:block;max-width:100%}
+  .sec-h2{font-size:clamp(28px,8vw,40px)}
+  .hero>*{max-width:100%;width:100%}
+  .dl-row{width:100%;max-width:100%;justify-content:center}
+  .dl{padding:10px 16px;font-size:12px}
+  .how{padding:80px 24px} .step{grid-template-columns:56px 1fr} .step-n{font-size:32px}
+  .mi-sec,.quote-sec,.cta-sec{padding:80px 24px}
+  .faq-inner{padding:72px 24px}
+  .footer{flex-direction:column;align-items:flex-start;padding:24px}
+  .nm-info{margin-left:0;text-align:left;padding:4px 0 16px}
+  .nm-info .nm-desc{max-width:100%;font-size:13px}
+  .stat-band{padding:72px 24px}
+  .sb-num{font-size:clamp(72px,22vw,96px)}
+  .hero-phone{width:220px}
+  .cta-wl-row{flex-direction:column}
+  .modal-card{padding:36px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Grain -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- MODAL BETA -->
+<div class="modal-bd" id="modal-bd" onclick="closeMd(event)">
+  <div class="modal-card">
+    <button class="modal-x" onclick="closeMd()">✕</button>
+    <div class="modal-orb"></div>
+    <h3 class="modal-title">Rejoindre la liste d'attente</h3>
+    <p class="modal-sub">On t'envoie le lien dès que c'est disponible sur l'App Store.</p>
+    <div class="modal-form" id="modal-form">
+      <input type="email" class="modal-input" id="modal-email" placeholder="ton@email.com" autocomplete="email">
+      <button class="modal-btn" onclick="submitModal()">Rejoindre</button>
+    </div>
+    <p class="modal-ok" id="modal-ok">C'est noté. On te prévient dès que c'est live.</p>
+    <p class="modal-note">Aucun spam. Désabonnement en un clic.</p>
+  </div>
+</div>
+
+<!-- SVG defs -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-moon" viewBox="0 0 20 20" fill="none">
+    <path d="M17.5 11.5A8 8 0 0 1 8.5 2.5a6.5 6.5 0 1 0 9 9z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-trophy" viewBox="0 0 20 20" fill="none">
+    <path d="M6 3h8v6a4 4 0 0 1-8 0V3z" fill="currentColor"/>
+    <path d="M6 5.5H4v1A2.5 2.5 0 0 0 6.5 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M14 5.5h2v1A2.5 2.5 0 0 1 13.5 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M10 13v-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+    <rect x="7" y="13" width="6" height="2" rx="1" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-person" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="7" r="3.5" fill="currentColor"/>
+    <path d="M3 18c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-crown" viewBox="0 0 20 20" fill="none">
+    <path d="M2 15L4.5 7l4 3L10 4l1.5 6 4-3L18 15H2z" fill="#C4A020"/>
+    <rect x="2" y="15" width="16" height="2.5" rx="1.25" fill="#C4A020"/>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 20 20" fill="none">
+    <path d="M5 3.5l12 6.5-12 6.5V3.5z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-apple" viewBox="0 0 20 20" fill="none">
+    <path d="M14.2 10.6c0-2 1.7-3 1.8-3.1-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.7-3.2.7-.6 0-1.6-.7-2.6-.7-1.3 0-2.6.8-3.3 2C2.7 10 3.5 13.5 5 15.5c.7 1 1.5 2 2.5 2s1.4-.6 2.6-.6c1.2 0 1.5.6 2.6.6s1.8-.9 2.5-1.9c.8-1.1 1.1-2.1 1.1-2.2-.1.1-1.9-.6-1.9-2.8zm-1.8-5c.5-.7.9-1.6.8-2.5-.8 0-1.8.5-2.4 1.2-.5.6-.9 1.5-.8 2.3.9.1 1.8-.4 2.4-1z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-person-circle" viewBox="0 0 36 36" fill="none">
+    <circle cx="18" cy="18" r="18" fill="#EDF6EF"/>
+    <circle cx="18" cy="14" r="5" fill="#4A9658"/>
+    <path d="M6 33c0-6.6 5.4-11 12-11s12 4.4 12 11" fill="#4A9658"/>
+  </symbol>
+</svg>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo"><div class="nav-dot"></div>KIYU</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+
+  <h1 class="hero-h1">Kiyu.<br><span class="sans">ton record de déconnexion.</span></h1>
+  <p class="hero-sub">Pose ton téléphone, défie tes proches.</p>
+  <div class="dl-row" style="margin-bottom:10px">
+    <button class="dl lt" onclick="openMd()">
+      <span class="dl-ico"><svg width="16" height="16"><use href="#i-play"/></svg></span>
+      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">Google Play</span></span>
+    </button>
+    <button class="dl lt" onclick="openMd()">
+      <span class="dl-ico"><svg width="16" height="16"><use href="#i-apple"/></svg></span>
+      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">App Store</span></span>
+    </button>
+  </div>
+  <div class="hero-proof">Gratuit <b>·</b> Aucun abonnement <b>·</b> Aucune donnée vendue</div>
+
+  <!-- Animated hero phone -->
+  <div class="hero-phone-wrap">
+    <div class="hero-phone" id="hero-phone" data-magnetic>
+      <div class="iphone-frame">
+        <div class="iphone-screen">
+          <div class="sc-status">
+            <span class="sc-time">9:41</span>
+            <div class="sc-icons">
+              <div class="sc-signal">
+                <div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div>
+                <div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div>
+              </div>
+              <div class="sc-wifi"></div>
+              <div class="sc-batt"><div class="sc-batt-fill"></div></div>
+            </div>
+          </div>
+          <div class="sc-island"></div>
+          <div class="sc-body" style="display:flex;flex-direction:column;align-items:stretch;padding:14px 18px 10px">
+            <div class="hsc-tag">MON KIYU · MER 13 MAI</div>
+            <div class="hsc-mascot">
+              <div class="hsc-eyes"><div class="hsc-eye"></div><div class="hsc-eye"></div></div>
+              <div class="hsc-mo"></div>
+            </div>
+            <div class="hsc-score" id="hero-score">0h00</div>
+            <div class="hsc-label">MOY 7 JOURS</div>
+            <div class="hsc-sep"></div>
+            <div class="hsc-rows">
+              <div class="hsc-row now"><div class="hsc-d">MER</div><div class="hsc-bar"><div class="hsc-fill" style="width:26%"></div></div><div class="hsc-v">2h53</div></div>
+              <div class="hsc-row"><div class="hsc-d">MAR</div><div class="hsc-bar"><div class="hsc-fill" style="width:60%"></div></div><div class="hsc-v">6h37</div></div>
+              <div class="hsc-row"><div class="hsc-d">LUN</div><div class="hsc-bar"><div class="hsc-fill" style="width:72%"></div></div><div class="hsc-v">8h00</div></div>
+              <div class="hsc-row"><div class="hsc-d">DIM</div><div class="hsc-bar"><div class="hsc-fill" style="width:66%"></div></div><div class="hsc-v">7h18</div></div>
+              <div class="hsc-row"><div class="hsc-d">SAM</div><div class="hsc-bar"><div class="hsc-fill" style="width:71%"></div></div><div class="hsc-v">7h56</div></div>
+            </div>
+          </div>
+          <div class="sc-nav">
+            <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
+            <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
+            <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS MONUMENTALE -->
+<div class="nm-sec" id="nm-sec">
+  <div class="nm-row">
+    <div class="nm-num-wrap">
+      <div class="nm-big" data-count="36" data-suffix=" jours" id="nm0">0</div>
+    </div>
+    <div class="nm-unit">par an</div>
+    <div class="nm-info">
+      <div class="nm-desc">perdus par an à scroller. Récupère un mois entier.</div>
+      <div class="nm-src">DataReportal, 2025</div>
+    </div>
+  </div>
+  <div class="nm-row">
+    <div class="nm-num-wrap">
+      <div class="nm-big" data-count="24" data-prefix="−" id="nm1">−0</div>
+    </div>
+    <div class="nm-unit">min</div>
+    <div class="nm-info">
+      <div class="nm-desc">gagnées à l'endormissement chaque soir sans écran.</div>
+      <div class="nm-src">Bergen 2022 · Oxford 2023</div>
+    </div>
+  </div>
+  <div class="nm-row">
+    <div class="nm-num-wrap">
+      <div class="nm-big" data-count="30" data-prefix="−" data-suffix="%" id="nm2">−0%</div>
+    </div>
+    <div class="nm-unit">stress</div>
+    <div class="nm-info">
+      <div class="nm-desc">de stress ressenti en évitant les écrans le soir.</div>
+      <div class="nm-src">Sleepopolis, 2024</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-head">
+    <div class="sec-eyebrow r">Comment ça marche</div>
+    <h2 class="sec-h2 r d1">Trois règles.<br><b>C'est tout.</b></h2>
+  </div>
+  <div class="steps">
+    <div class="step r">
+      <div class="step-n">01</div>
+      <div class="step-content"><h3>Ce soir, déconnecte-toi.</h3><p>Kiyu mesure ta plus longue déconnexion d'une traite. En silence, sans rien à activer. C'est automatique.</p></div>
+    </div>
+    <div class="step r d1">
+      <div class="step-n">02</div>
+      <div class="step-content"><h3>À midi, les scores tombent.</h3><p>Chaque jour à midi, le classement se met à jour. Tu vois où tu te situes face à tes amis, aujourd'hui et sur 7 jours.</p></div>
+    </div>
+    <div class="step r d2">
+      <div class="step-n">03</div>
+      <div class="step-content"><h3>Ton kiyu s'illumine.</h3><p>Ta mascotte grandit avec toi. Chaque nuit sans écran la fait évoluer. Quand tes amis te voient passer Zen, tu n'as plus envie de t'arrêter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STAT BAND -->
+<div class="stat-band">
+  <div class="stat-band-inner r">
+    <div class="sb-pre">Utilisateurs Kiyu · bêta 2026</div>
+    <div class="sb-num">+47<em>min</em></div>
+    <p class="sb-text">de déconnexion supplémentaire par nuit.<br>En moyenne, après 30 jours.</p>
+    <div class="sb-src">DONNÉES INTERNES KIYU</div>
+  </div>
+</div>
+
+<!-- INTERACTIVE MASCOT SLIDER -->
+<section class="mi-sec" id="mascot">
+  <div class="mi-inner">
+    <div class="sec-eyebrow r">Ta mascotte</div>
+    <h2 class="sec-h2 r d1">Ta mascotte évolue<br><b>avec ta pause.</b></h2>
+    <p class="sec-sub r d2" style="font-size:15px;color:var(--soft);line-height:1.7;margin-top:16px">Combien de temps as-tu posé ton téléphone sans le reprendre ? Ça, c'est ton score.</p>
+    <div class="mi-stage r d2">
+      <div class="mi-orb-wrap">
+        <div class="mi-crown-wrap" id="mi-crown"><svg width="22" height="22"><use href="#i-crown"/></svg></div>
+        <div class="mi-orb" id="mi-orb">
+          <div class="mi-eyes"><div class="mi-eye" id="mi-el"></div><div class="mi-eye" id="mi-er"></div></div>
+          <div class="mi-mouth" id="mi-mo"></div>
+        </div>
+      </div>
+      <div>
+        <div class="mi-info-name" id="mi-name">Zen</div>
+        <div class="mi-info-dur" id="mi-dur">8H34</div>
+      </div>
+    </div>
+    <div class="mi-slider-wrap r d3">
+      <input type="range" min="0" max="720" value="514" class="mi-slider" id="mi-slider">
+      <div class="mi-scale"><span>0h</span><span>3h</span><span>6h</span><span>8h</span><span>10h</span><span>12h</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY PHONE SCROLL -->
+<section class="sticky-sec" id="app">
+  <div class="sticky-inner">
+    <!-- Left text panels -->
+    <div class="sticky-panels" id="sticky-panels">
+      <div class="sticky-panel active" data-panel="0">
+        <div class="sp-n">01 · Mon Kiyu</div>
+        <h3 class="sp-title">Ta déconnexion,<br>mesurée chaque jour.</h3>
+        <p class="sp-desc">Kiyu enregistre ta plus longue pause sans écran d'une traite. En silence, sans rien à activer. Le score tombe à midi.</p>
+      </div>
+      <div class="sticky-panel" data-panel="1">
+        <div class="sp-n">02 · Défis</div>
+        <h3 class="sp-title">Le classement<br>entre amis.</h3>
+        <p class="sp-desc">Chaque jour à midi, ton score rejoint le classement de ton groupe. Tu vois exactement où tu te situes face aux autres.</p>
+      </div>
+      <div class="sticky-panel" data-panel="2">
+        <div class="sp-n">03 · Profil</div>
+        <h3 class="sp-title">Ta progression<br>dans le temps.</h3>
+        <p class="sp-desc">Record personnel, moyenne sur 7 jours, jours joués. Ton historique complet, d'un coup d'œil.</p>
+      </div>
+    </div>
+
+    <!-- Right: sticky phone -->
+    <div class="sticky-phone-col">
+      <div class="sticky-phone-frame" data-magnetic>
+        <div class="iphone-frame">
+          <div class="iphone-screen" style="position:relative">
+
+            <!-- Screen 0: Mon Kiyu -->
+            <div class="sp-sc active" id="sp-0">
+              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
+              <div class="sc-island"></div>
+              <div class="sc-body">
+                <div class="sc-mascot"><div class="sc-m-eyes"><div class="sc-m-eye"></div><div class="sc-m-eye"></div></div><div class="sc-m-mo"></div></div>
+                <div class="sc-score">7h34</div>
+                <div class="sc-score-sub">MOY 7J</div>
+                <div class="sc-hist">
+                  <div class="sc-row today"><div class="sc-row-d">MER 13</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:26%"></div></div><div class="sc-row-v">2h53</div></div>
+                  <div class="sc-row"><div class="sc-row-d">MAR 12</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:60%"></div></div><div class="sc-row-v">6h37</div></div>
+                  <div class="sc-row"><div class="sc-row-d">LUN 11</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:72%"></div></div><div class="sc-row-v">8h00</div></div>
+                  <div class="sc-row"><div class="sc-row-d">DIM 10</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:66%"></div></div><div class="sc-row-v">7h18</div></div>
+                  <div class="sc-row"><div class="sc-row-d">SAM 9</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:71%"></div></div><div class="sc-row-v">7h56</div></div>
+                  <div class="sc-row"><div class="sc-row-d">VEN 8</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:73%"></div></div><div class="sc-row-v">8h06</div></div>
+                </div>
+              </div>
+              <div class="sc-nav">
+                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
+              </div>
+            </div>
+
+            <!-- Screen 1: Défis -->
+            <div class="sp-sc" id="sp-1">
+              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
+              <div class="sc-island"></div>
+              <div class="sc-body">
+                <div class="sc-eyebrow">DÉFIS</div>
+                <div class="sc-rank-big">13 <span style="font-size:18px;font-weight:300;color:var(--soft)">/16</span></div>
+                <div class="sc-rank-sub">joueurs dans ton groupe</div>
+                <div class="sc-tabs"><div class="sc-tab on">mar. 12/05</div><div class="sc-tab">Moy. 7j</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">1</div><div class="sc-rnk-name">Emma</div><div class="sc-rnk-val">11h50</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">2</div><div class="sc-rnk-name">Lucas</div><div class="sc-rnk-val">10h15</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">3</div><div class="sc-rnk-name">Camille</div><div class="sc-rnk-val">9h54</div></div>
+                <div class="sc-rnk me"><div class="sc-rnk-n">4</div><div class="sc-rnk-name">Marie</div><div class="sc-rnk-val">9h21</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">5</div><div class="sc-rnk-name">Antoine</div><div class="sc-rnk-val">9h05</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">6</div><div class="sc-rnk-name">Léa</div><div class="sc-rnk-val">8h59</div></div>
+                <div class="sc-rnk"><div class="sc-rnk-n">7</div><div class="sc-rnk-name">Hugo</div><div class="sc-rnk-val">8h46</div></div>
+              </div>
+              <div class="sc-nav">
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
+                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
+              </div>
+            </div>
+
+            <!-- Screen 2: Profil -->
+            <div class="sp-sc" id="sp-2">
+              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
+              <div class="sc-island"></div>
+              <div class="sc-body">
+                <div class="sc-av"><div style="display:flex;gap:7px"><div class="sc-av-eye"></div><div class="sc-av-eye"></div></div><div class="sc-av-mo"></div></div>
+                <div class="sc-pseudo">Marie</div>
+                <div class="sc-rank-info">4ème · 9h21 moy</div>
+                <div class="sc-stat-row">
+                  <div class="sc-stat"><div class="v">9h21</div><div class="l">moy 7j</div></div>
+                  <div class="sc-stat"><div class="v">11h02</div><div class="l">record</div></div>
+                  <div class="sc-stat"><div class="v">12 j</div><div class="l">joués</div></div>
+                </div>
+                <div class="sc-item"><span style="display:flex;align-items:center;gap:5px"><svg width="11" height="11"><use href="#i-moon"/></svg>Un kiyu, c'est quoi ?</span><span style="color:var(--soft)">›</span></div>
+                <div style="font-size:8px;font-weight:700;letter-spacing:.14em;color:var(--soft);margin:12px 0 6px">NOTIFICATIONS</div>
+                <div class="sc-item" style="flex-direction:column;align-items:flex-start;gap:3px">
+                  <div style="display:flex;justify-content:space-between;width:100%"><span>Bilan journalier</span><span style="width:28px;height:14px;border-radius:7px;background:var(--green);display:inline-block"></span></div>
+                  <div style="font-size:10px;color:var(--soft)">Chaque jour à 13h30</div>
+                </div>
+              </div>
+              <div class="sc-nav">
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
+                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
+                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PULL QUOTE -->
+<section class="quote-sec r">
+  <div class="quote-inner">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Mon téléphone n'est plus la première chose que je touche le matin. 20 minutes pour moi. Ça a tout changé.</p>
+    <div class="quote-author">
+      <div class="quote-av"><svg width="36" height="36"><use href="#i-person-circle"/></svg></div>
+      <div><div class="quote-name">Emma, 31 ans</div><div class="quote-meta">Bêta Android · Paris</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec" id="faq">
+  <div class="faq-inner">
+    <div class="sec-eyebrow r" style="margin-bottom:40px">Questions fréquentes</div>
+    <div class="faq r d1">
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Kiyu bloque mes applications ?<span class="faq-ico">+</span></div><div class="faq-a">Non. Kiyu n'interfère avec aucune app. Il observe uniquement la durée de ta plus longue période sans écran, sans rien modifier sur ton téléphone.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Mes données sont-elles partagées ?<span class="faq-ico">+</span></div><div class="faq-a">Seul ton pseudo et ton score (durée de déconnexion) sont envoyés à nos serveurs pour le classement. Aucune app utilisée, aucun contenu. Rien n'est vendu à des tiers.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Comment fonctionne le classement ?<span class="faq-ico">+</span></div><div class="faq-a">Chaque jour à midi, Kiyu enregistre ta plus longue pause sans téléphone des dernières 24h. Ce score rejoint le classement de tes groupes d'amis. Le lendemain à midi, tout repart à zéro.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Ça vide ma batterie ?<span class="faq-ico">+</span></div><div class="faq-a">Non. Kiyu utilise les APIs natives iOS et Android pour lire les stats de temps d'écran, déjà calculées par le système. La consommation additionnelle est négligeable.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">C'est payant ?<span class="faq-ico">+</span></div><div class="faq-a">Gratuit. Pas d'abonnement, pas d'achat in-app, pas de publicité.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="dl">
+  <div class="r">
+    <h2 class="cta-h">Ce soir,<br><span class="sans">pose ton téléphone.</span></h2>
+    <p class="cta-sub">Demain à midi, découvre ton kiyu.</p>
+    <div class="dl-row cta-dl" style="margin-bottom:16px">
+      <button class="dl lt" onclick="openMd()">
+        <span class="dl-ico"><svg width="16" height="16"><use href="#i-play"/></svg></span>
+        <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">Google Play</span></span>
+      </button>
+      <button class="dl lt" onclick="openMd()">
+        <span class="dl-ico"><svg width="16" height="16"><use href="#i-apple"/></svg></span>
+        <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">App Store</span></span>
+      </button>
+    </div>
+    <div class="cta-note">GRATUIT · SANS ENGAGEMENT</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="foot-logo"><div class="nav-dot" style="background:rgba(255,255,255,.2)"></div>KIYU</div>
+  <div class="foot-links">
+    <a href="mailto:contact@kiyu.now">Contact</a>
+  </div>
+  <div class="foot-copy">© 2026 Kiyu</div>
+</footer>
+
+<script>
+/* ── LENIS SMOOTH SCROLL ───────────────────────────────────────────────────── */
+let lenis;
+try {
+  lenis = new Lenis({ duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smooth: true });
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+} catch(e) {}
+
+/* ── NAV ──────────────────────────────────────────────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
+
+/* ── REVEAL ───────────────────────────────────────────────────────────────── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
+}, { threshold: 0.06 });
+document.querySelectorAll('.r').forEach(el => obs.observe(el));
+
+/* ── HERO SCORE COUNTER ───────────────────────────────────────────────────── */
+(function() {
+  const el = document.getElementById('hero-score');
+  if (!el) return;
+  const target = 454; // 7h34
+  const dur = 1800;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  let start = null;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    const val = Math.round(ease(p) * target);
+    const h = Math.floor(val / 60), m = val % 60;
+    el.textContent = `${h}h${m.toString().padStart(2,'0')}`;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  setTimeout(() => requestAnimationFrame(step), 700);
+})();
+
+/* ── NUMBERS COUNTER ──────────────────────────────────────────────────────── */
+function countNum(el) {
+  const target = parseInt(el.dataset.count);
+  const pre = el.dataset.prefix || '';
+  const suf = el.dataset.suffix || '';
+  const dur = 1400;
+  const ease = t => 1 - Math.pow(1 - t, 2.5);
+  let start = null;
+  const step = ts => {
+    if (!start) start = ts;
+    const p = Math.min((ts - start) / dur, 1);
+    el.textContent = pre + Math.round(ease(p) * target) + suf;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const nmObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.target.dataset.count) {
+      countNum(e.target); nmObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('[data-count]').forEach(el => nmObs.observe(el));
+
+/* ── INTERACTIVE MASCOT SLIDER ────────────────────────────────────────────── */
+const LEVELS = [
+  { name:'Endormi', max:180,  c1:'#C0C8D8', c2:'#8A92A8', ec:'#505A72', glow:'rgba(138,146,168,.15)', eyes:'closed', mouth:'flat' },
+  { name:'Fatigué', max:360,  c1:'#B8D0E8', c2:'#80A8C8', ec:'#2E6080', glow:'rgba(128,168,200,.18)', eyes:'normal', mouth:'small' },
+  { name:'Calme',   max:480,  c1:'#A8D8B8', c2:'#6AB886', ec:'#1E6040', glow:'rgba(106,184,134,.2)',  eyes:'normal', mouth:'normal' },
+  { name:'Zen',     max:600,  c1:'#88D898', c2:'#44B060', ec:'#0E5028', glow:'rgba(68,176,96,.25)',   eyes:'happy',  mouth:'normal' },
+  { name:'Légende', max:720,  c1:'#ECD870', c2:'#C4A020', ec:'#5A3800', glow:'rgba(196,160,32,.28)', eyes:'happy',  mouth:'big',   crown:true },
+];
+const miOrb = document.getElementById('mi-orb');
+const miEL = document.getElementById('mi-el');
+const miER = document.getElementById('mi-er');
+const miMo = document.getElementById('mi-mo');
+const miName = document.getElementById('mi-name');
+const miDur = document.getElementById('mi-dur');
+const miCrown = document.getElementById('mi-crown');
+const miSlider = document.getElementById('mi-slider');
+
+function applyLevel(val) {
+  const lvl = LEVELS.find(l => val < l.max) || LEVELS[LEVELS.length - 1];
+  const h = Math.floor(val / 60), m = val % 60;
+  miOrb.style.background = `radial-gradient(circle at 36% 28%, ${lvl.c1}, ${lvl.c2})`;
+  miOrb.style.boxShadow = `0 8px 40px ${lvl.glow}, 0 0 0 16px ${lvl.glow}`;
+  miName.textContent = lvl.name;
+  miDur.textContent = `${h}H${m.toString().padStart(2,'0')}`;
+  miCrown.classList.toggle('show', !!lvl.crown);
+  // Eyes
+  const ew = lvl.eyes === 'closed' ? '12px' : '11px';
+  const eh = lvl.eyes === 'closed' ? '2.5px' : lvl.eyes === 'happy' ? '6px' : '11px';
+  const eBr = lvl.eyes === 'happy' ? '6px 6px 0 0' : lvl.eyes === 'closed' ? '2px' : '50%';
+  [miEL, miER].forEach(e => { e.style.width = ew; e.style.height = eh; e.style.borderRadius = eBr; e.style.background = lvl.ec; });
+  // Mouth
+  const mw = lvl.mouth === 'big' ? '22px' : lvl.mouth === 'small' ? '10px' : '16px';
+  const mh = lvl.mouth === 'flat' ? '0' : lvl.mouth === 'big' ? '10px' : '7px';
+  miMo.style.width = mw; miMo.style.height = mh; miMo.style.borderColor = lvl.ec;
+  miMo.style.borderRadius = lvl.mouth === 'flat' ? '2px' : '0 0 99px 99px';
+  miMo.style.borderTopStyle = lvl.mouth === 'flat' ? 'solid' : 'none';
+  miMo.style.borderBottomStyle = lvl.mouth === 'flat' ? 'none' : 'solid';
+  // Slider track fill
+  const pct = (val / 720 * 100).toFixed(1);
+  miSlider.style.setProperty('--pct', pct + '%');
+}
+miSlider.addEventListener('input', e => applyLevel(parseInt(e.target.value)));
+applyLevel(514); // Initial: Zen
+
+/* ── HERO PHONE PARALLAX ──────────────────────────────────────────────────── */
+const heroPhone = document.getElementById('hero-phone');
+if (heroPhone && window.matchMedia('(pointer:fine)').matches) {
+  let tRx = 0, tRy = 0, cRx = 0, cRy = 0;
+  window.addEventListener('mousemove', e => {
+    tRx = ((e.clientY / innerHeight) - .5) * 6;
+    tRy = -((e.clientX / innerWidth) - .5) * 10;
+  }, { passive: true });
+  function animPhone() {
+    cRx += (tRx - cRx) * .08;
+    cRy += (tRy - cRy) * .08;
+    heroPhone.style.transform = `rotateX(${cRx}deg) rotateY(${cRy}deg)`;
+    requestAnimationFrame(animPhone);
+  }
+  animPhone();
+}
+
+/* ── MAGNETIC EFFECT ──────────────────────────────────────────────────────── */
+if (window.matchMedia('(pointer:fine)').matches) {
+  document.querySelectorAll('[data-magnetic]').forEach(el => {
+    let tx = 0, ty = 0;
+    el.addEventListener('mousemove', e => {
+      const r = el.getBoundingClientRect();
+      const x = e.clientX - r.left - r.width / 2;
+      const y = e.clientY - r.top - r.height / 2;
+      tx = x * .1; ty = y * .1;
+      el.style.transition = 'transform .1s ease';
+      el.style.transform = `translate(${tx}px,${ty}px) rotateX(${-y*.025}deg) rotateY(${x*.025}deg)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transition = 'transform .6s cubic-bezier(.23,1,.32,1)';
+      el.style.transform = '';
+    });
+  });
+}
+
+/* ── MOBILE: inline phone preview per panel ──────────────────────────────── */
+(function() {
+  if (!window.matchMedia('(max-width:960px)').matches) return;
+  document.querySelectorAll('.sticky-panel').forEach(panel => {
+    const idx = panel.dataset.panel;
+    const src = document.getElementById('sp-' + idx);
+    if (!src) return;
+    const clone = src.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.add('active');
+    const wrap = document.createElement('div');
+    wrap.className = 'sp-mobile-phone';
+    const frame = document.createElement('div');
+    frame.className = 'iphone-frame';
+    const screen = document.createElement('div');
+    screen.className = 'iphone-screen';
+    screen.appendChild(clone);
+    frame.appendChild(screen);
+    wrap.appendChild(frame);
+    panel.appendChild(wrap);
+  });
+})();
+
+/* ── STICKY PHONE SCROLL ──────────────────────────────────────────────────── */
+(function() {
+  const panels = document.querySelectorAll('.sticky-panel');
+  const screens = document.querySelectorAll('.sp-sc');
+  let current = 0;
+  const panObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.4) {
+        const idx = parseInt(e.target.dataset.panel);
+        if (idx !== current) {
+          current = idx;
+          panels.forEach(p => p.classList.remove('active'));
+          screens.forEach(s => s.classList.remove('active'));
+          e.target.classList.add('active');
+          document.getElementById('sp-' + idx)?.classList.add('active');
+        }
+      }
+    });
+  }, { threshold: 0.4 });
+  panels.forEach(p => panObs.observe(p));
+})();
+
+/* ── MODAL & WAITLIST ─────────────────────────────────────────────────────── */
+function openMd() {
+  document.getElementById('modal-bd').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.getElementById('modal-email').focus(), 320);
+}
+function closeMd(e) {
+  if (e && e.target !== document.getElementById('modal-bd') && !e.target.classList.contains('modal-x')) return;
+  document.getElementById('modal-bd').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('modal-bd').classList.remove('open'); document.body.style.overflow = ''; }});
+
+function postEmail(email) {
+  return fetch('https://formspree.io/f/xojrbzkl', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify({ email })
+  });
+}
+function submitModal() {
+  const input = document.getElementById('modal-email');
+  const email = input.value.trim();
+  if (!email || !email.includes('@')) { input.style.borderColor = '#FF3B30'; setTimeout(() => input.style.borderColor = '', 800); input.focus(); return; }
+  postEmail(email).catch(() => {});
+  document.getElementById('modal-form').style.display = 'none';
+  document.getElementById('modal-ok').style.display = 'block';
+}
+function submitCtaWl() {
+  const input = document.getElementById('cta-wl-input');
+  const email = input.value.trim();
+  if (!email || !email.includes('@')) { input.style.borderColor = 'rgba(255,59,48,.8)'; setTimeout(() => input.style.borderColor = '', 800); input.focus(); return; }
+  postEmail(email).catch(() => {});
+  document.getElementById('cta-wl-row').style.display = 'none';
+  document.getElementById('cta-wl-ok').style.display = 'block';
+}
+document.getElementById('modal-email')?.addEventListener('keydown', e => { if (e.key === 'Enter') submitModal(); });
+document.getElementById('cta-wl-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') submitCtaWl(); });
+
+/* ── FAQ ──────────────────────────────────────────────────────────────────── */
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+  if (!open) item.classList.add('open');
+}
+</script>
+</body>
+</html>
