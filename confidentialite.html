@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>kiyu.now – déconnexion · Politique de confidentialité</title>
+<meta name="description" content="Politique de confidentialité de l'application Kiyu.now – déconnexion (Android et iPhone), éditée par Thibault Naline.">
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  :root { --bg:#ffffff; --ink:#111111; --muted:#6b6b6b; --line:#ececec; --soft:#eef4fb; --soft-ink:#1b2a44; --accent:#2f6cc7; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0e0f11; --ink:#f2f2f2; --muted:#9a9ca1; --line:#24262a; --soft:#17202e; --soft-ink:#cfe0f3; --accent:#7fb0f5; }
+  }
+  :root[data-theme="dark"] { --bg:#0e0f11; --ink:#f2f2f2; --muted:#9a9ca1; --line:#24262a; --soft:#17202e; --soft-ink:#cfe0f3; --accent:#7fb0f5; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; line-height: 1.6; padding: 32px 16px 56px; -webkit-font-smoothing: antialiased; }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 600; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 18px; font-weight: 600; margin: 32px 0 8px; }
+  p, li { font-size: 15px; }
+  ul { padding-left: 20px; }
+  li { margin: 4px 0; }
+  .meta { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+  .card { background: var(--soft); color: var(--soft-ink); border-radius: 14px; padding: 16px 18px; margin: 20px 0; }
+  .card p { margin: 4px 0; }
+  a { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 600; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Politique de confidentialité de kiyu.now – déconnexion</h1>
+  <p class="meta">Dernière mise à jour : 18 novembre 2026</p>
+
+  <div class="card">
+    <p><b>Application :</b> kiyu.now – déconnexion (aussi appelée « kiyu »), sur Android (Google Play, identifiant <code>app.yuki.family</code>) et sur iPhone.</p>
+    <p><b>Éditeur et responsable du traitement :</b> Thibault Naline, développeur indépendant, France.</p>
+    <p><b>Contact :</b> <a href="mailto:hello@kiyu.now">hello@kiyu.now</a></p>
+  </div>
+
+  <p>kiyu est une application de défis de déconnexion entre amis : chacun mesure son temps loin du téléphone, et les membres d'un défi comparent leurs résultats. Cette page explique quelles données kiyu utilise, pourquoi, avec qui elles sont partagées, et comment tu gardes le contrôle dessus.</p>
+
+  <h2>1. En bref</h2>
+  <ul>
+    <li>Pas de nom, pas d'e-mail, pas de numéro de téléphone, pas de localisation : tu joues sous un pseudo.</li>
+    <li>kiyu ne lit jamais le contenu de ton téléphone (messages, photos, applications utilisées, sites visités).</li>
+    <li>Seuls des chiffres de la journée sont envoyés : ta plus longue pause, ton temps sans écran, ton nombre de déverrouillages.</li>
+    <li>Pas de publicité, pas de revente de données, pas de traçage publicitaire.</li>
+    <li>Tu peux demander la suppression de ton compte et de toutes tes données à tout moment.</li>
+  </ul>
+
+  <h2>2. Données traitées</h2>
+  <div class="scroll"><table>
+    <tr><th>Donnée</th><th>Pourquoi</th></tr>
+    <tr><td>Pseudo choisi par toi</td><td>T'identifier dans les défis et les classements.</td></tr>
+    <tr><td>Identifiant aléatoire de l'installation (créé par l'app, sans lien avec ton identité)</td><td>Retrouver ton compte sur ton appareil et éviter qu'une autre personne n'utilise ton pseudo.</td></tr>
+    <tr><td>Chiffres de chaque journée : durée et heures de ta plus longue pause sans téléphone, temps sans écran, nombre de déverrouillages</td><td>Calculer tes résultats et le classement des défis auxquels tu participes.</td></tr>
+    <tr><td>Défis créés ou rejoints : nom du défi, gain éventuel, durée, type de défi, membres</td><td>Faire fonctionner les défis.</td></tr>
+    <tr><td>Version de l'app, modèle d'appareil, version du système</td><td>Assistance technique et correction des bugs.</td></tr>
+    <tr><td>Jeton de notification (Android, via Firebase Cloud Messaging)</td><td>T'envoyer les notifications de l'app, si tu les autorises.</td></tr>
+    <tr><td>Ouverture d'un lien d'invitation : code du défi et type d'appareil (Android, iPhone ou ordinateur)</td><td>Savoir si les invitations fonctionnent. Ni adresse IP ni navigateur ne sont conservés.</td></tr>
+  </table></div>
+
+  <h2>3. Comment les chiffres sont mesurés</h2>
+  <p><b>Android :</b> avec ton autorisation « Accès aux données d'utilisation », kiyu lit sur ton téléphone les moments où l'écran est allumé ou éteint et les déverrouillages. Le calcul se fait sur ton téléphone ; seuls les chiffres de la journée (section 2) sont envoyés.</p>
+  <p><b>iPhone :</b> avec ton autorisation « Temps d'écran » (Screen Time), les mesures restent sur ton iPhone, comme l'impose Apple. Tes chiffres ne quittent ton iPhone que lorsque tu choisis de les partager depuis l'app.</p>
+  <p>kiyu ne voit jamais quelles applications tu utilises ni ce que tu fais sur ton téléphone.</p>
+
+  <h2>4. Qui voit tes données</h2>
+  <ul>
+    <li><b>Les membres de tes défis</b> voient ton pseudo et tes chiffres pour ces défis.</li>
+    <li><b>Le classement général « Tous les joueurs »</b> peut afficher ton pseudo et la durée de ta plus longue pause.</li>
+    <li><b>L'éditeur</b> (Thibault Naline) accède aux données pour faire fonctionner le service, assurer le support et corriger les problèmes.</li>
+    <li><b>Prestataires techniques</b>, qui traitent les données uniquement pour notre compte :
+      <ul>
+        <li>Cloudflare (hébergement du serveur et de la base de données) ;</li>
+        <li>Google (Firebase Cloud Messaging pour les notifications Android, et une copie de sauvegarde dans Google Sheets) ;</li>
+        <li>Telegram (résumé quotidien interne envoyé à l'éditeur, qui peut citer des pseudos).</li>
+      </ul>
+    </li>
+  </ul>
+  <p>Ces prestataires peuvent traiter des données en dehors de l'Union européenne ; ces transferts sont encadrés par les clauses contractuelles types de la Commission européenne. Tes données ne sont jamais vendues ni utilisées à des fins publicitaires.</p>
+
+  <h2>5. Base légale</h2>
+  <p>Le traitement repose sur l'exécution du service que tu demandes en utilisant kiyu (article 6.1.b du RGPD). Les autorisations d'accès aux données d'utilisation et au Temps d'écran reposent sur ton accord, que tu peux retirer à tout moment dans les réglages de ton téléphone.</p>
+
+  <h2>6. Durée de conservation</h2>
+  <ul>
+    <li>Ton compte et tes chiffres sont conservés tant que ton compte existe.</li>
+    <li>Les journaux techniques (envois refusés, mises à jour, ouvertures d'invitation) sont effacés après 180 jours.</li>
+    <li>Après une suppression, les données passent 30 jours dans une corbeille de sécurité (pour corriger une erreur), puis sont effacées définitivement.</li>
+  </ul>
+
+  <h2>7. Tes droits et la suppression de ton compte</h2>
+  <p>Tu peux accéder à tes données, les faire corriger, les faire supprimer, t'opposer à leur traitement ou en demander une copie. Pour supprimer ton compte et toutes tes données, ou pour toute autre demande, écris à <a href="mailto:hello@kiyu.now">hello@kiyu.now</a> en indiquant ton pseudo. Nous répondons sous 30 jours au plus.</p>
+  <p>Désinstaller l'app arrête tout envoi, mais ne supprime pas les données déjà envoyées : pour cela, fais une demande de suppression.</p>
+  <p>Si tu estimes que tes droits ne sont pas respectés, tu peux saisir la CNIL (<a href="https://www.cnil.fr">www.cnil.fr</a>).</p>
+
+  <h2>8. Âge minimum</h2>
+  <p>kiyu s'adresse aux personnes de 13 ans et plus. En France, entre 13 et 15 ans, l'utilisation de kiyu nécessite l'accord d'un parent.</p>
+
+  <h2>9. Sécurité</h2>
+  <p>Les échanges entre l'app et le serveur sont chiffrés (HTTPS) et les envois de chiffres sont signés pour éviter qu'un tiers n'écrive à ta place. L'accès à l'administration est protégé.</p>
+
+  <h2>10. Modifications</h2>
+  <p>Cette politique peut évoluer avec l'application. La date de dernière mise à jour figure en haut de cette page ; en cas de changement important, nous te prévenons dans l'app.</p>
+  <p class="meta" style="margin-top:40px"><a href="/">← Retour à kiyu.now</a> · <a href="mentions-legales.html">Mentions légales</a></p>
+</main>
+</body>
+</html>

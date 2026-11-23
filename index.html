@@ -3,19 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kiyu · Ton record de déconnexion</title>
-<meta name="description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<title>kiyu · ton record de déconnexion</title>
+<meta name="description" content="kiyu compte tes déverrouillages, ton temps d'écran et ta plus longue pause. Défie tes amis : chaque jour, un classement désigne celui qui a le mieux décroché.">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="apple-touch-icon" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://kiyu.now/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kiyu.now">
-<meta property="og:title" content="Kiyu · Ton record de déconnexion">
-<meta property="og:description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<meta property="og:url" content="https://kiyu.now/">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="kiyu">
+<meta property="og:title" content="kiyu · ton record de déconnexion">
+<meta property="og:description" content="Tes 3 chiffres du jour et des défis entre amis pour lâcher ton téléphone.">
 <meta property="og:image" content="https://kiyu.now/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kiyu. ton record de déconnexion.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kiyu · Ton record de déconnexion">
-<meta name="twitter:description" content="Chaque soir tu poses ton téléphone. Kiyu mesure ta plus longue pause d'une traite jusqu'au matin. À midi, ton score tombe.">
+<meta name="twitter:title" content="kiyu · ton record de déconnexion">
+<meta name="twitter:description" content="Tes 3 chiffres du jour et des défis entre amis pour lâcher ton téléphone.">
+<meta name="twitter:image" content="https://kiyu.now/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "kiyu", "description": "kiyu compte tes déverrouillages, ton temps d'écran et ta plus longue pause, et te permet de défier tes amis.", "operatingSystem": "Android, iOS", "applicationCategory": "HealthApplication", "inLanguage": "fr", "url": "https://kiyu.now/", "image": "https://kiyu.now/og.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Thibault Naline"}, "sameAs": ["https://play.google.com/store/apps/details?id=app.yuki.family"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
@@ -262,6 +270,9 @@ a { color: inherit; text-decoration: none; }
 .sticky-phone-frame .iphone-screen { aspect-ratio: 9/19.5; position: relative; overflow: hidden; }
 .sp-sc { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--white); opacity: 0; transition: opacity .45s cubic-bezier(.23,1,.32,1); overflow: hidden; }
 .sp-sc.active { opacity: 1; }
+.shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+/* « kiyu » toujours en minuscules, y compris dans les logos */
+.nav-logo, .foot-logo { text-transform: none !important; }
 
 /* ── iPhone frame ────────────────────────────────────────────────────────────── */
 .iphone-frame {
@@ -384,58 +395,6 @@ a { color: inherit; text-decoration: none; }
 .foot-copy { font-size:11px; color:rgba(255,255,255,.2); }
 
 /* ── MODAL ───────────────────────────────────────────────────────────────────── */
-.modal-bd {
-  position: fixed; inset: 0; z-index: 2000;
-  background: rgba(0,0,0,.45);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity .3s;
-}
-.modal-bd.open { opacity: 1; pointer-events: all; }
-.modal-card {
-  background: var(--white); border-radius: 24px;
-  padding: 44px 40px; width: calc(100% - 40px); max-width: 420px; margin: 20px 0;
-  position: relative; text-align: center;
-  transform: translateY(16px) scale(.97);
-  transition: transform .35s cubic-bezier(.23,1,.32,1);
-  box-shadow: 0 32px 80px rgba(0,0,0,.18), 0 4px 16px rgba(0,0,0,.08);
-}
-.modal-bd.open .modal-card { transform: none; }
-.modal-x {
-  position: absolute; top: 14px; right: 14px;
-  width: 30px; height: 30px; border-radius: 50%;
-  background: var(--card); border: none; cursor: pointer;
-  font-size: 13px; color: var(--soft); display: flex; align-items: center; justify-content: center;
-  transition: background .2s; font-family: var(--sans);
-}
-.modal-x:hover { background: var(--line); }
-.modal-orb {
-  width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 22px;
-  background: radial-gradient(circle at 36% 28%, #88D898, #44B060);
-  box-shadow: 0 4px 20px rgba(68,176,96,.3);
-  animation: m-breathe 3.5s ease-in-out infinite;
-}
-.modal-title { font-size: 21px; font-weight: 600; letter-spacing: -.025em; margin-bottom: 8px; }
-.modal-sub { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 26px; }
-.modal-form { display: flex; flex-direction: column; gap: 10px; }
-.modal-input {
-  width: 100%; padding: 13px 16px;
-  border: 1.5px solid var(--line); border-radius: 12px;
-  font-size: 14px; font-family: var(--sans); outline: none;
-  color: var(--fg); transition: border-color .2s; text-align: left;
-}
-.modal-input:focus { border-color: var(--fg); }
-.modal-input::placeholder { color: var(--mute); }
-.modal-btn {
-  width: 100%; padding: 13px;
-  border-radius: 12px; background: var(--fg); color: var(--white);
-  border: none; font-size: 14px; font-weight: 500;
-  cursor: pointer; font-family: var(--sans); transition: opacity .2s;
-}
-.modal-btn:hover { opacity: .82; }
-.modal-ok { display: none; color: var(--green); font-size: 14px; font-weight: 500; margin-top: 6px; }
-.modal-note { font-size: 11px; color: var(--mute); margin-top: 16px; letter-spacing: .03em; }
-
 /* ── HERO CTA ────────────────────────────────────────────────────────────────── */
 .hero-cta-btn {
   padding: 15px 40px; border-radius: 100px;
@@ -526,7 +485,6 @@ a { color: inherit; text-decoration: none; }
   .sb-num{font-size:clamp(72px,22vw,96px)}
   .hero-phone{width:220px}
   .cta-wl-row{flex-direction:column}
-  .modal-card{padding:36px 24px}
 }
 </style>
 </head>
@@ -536,21 +494,6 @@ a { color: inherit; text-decoration: none; }
 <div class="grain" aria-hidden="true"></div>
 
 <!-- MODAL BETA -->
-<div class="modal-bd" id="modal-bd" onclick="closeMd(event)">
-  <div class="modal-card">
-    <button class="modal-x" onclick="closeMd()">✕</button>
-    <div class="modal-orb"></div>
-    <h3 class="modal-title">Rejoindre la liste d'attente</h3>
-    <p class="modal-sub">On t'envoie le lien dès que c'est disponible sur l'App Store.</p>
-    <div class="modal-form" id="modal-form">
-      <input type="email" class="modal-input" id="modal-email" placeholder="ton@email.com" autocomplete="email">
-      <button class="modal-btn" onclick="submitModal()">Rejoindre</button>
-    </div>
-    <p class="modal-ok" id="modal-ok">C'est noté. On te prévient dès que c'est live.</p>
-    <p class="modal-note">Aucun spam. Désabonnement en un clic.</p>
-  </div>
-</div>
-
 <!-- SVG defs -->
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="i-moon" viewBox="0 0 20 20" fill="none">
@@ -586,23 +529,23 @@ a { color: inherit; text-decoration: none; }
 
 <!-- NAV -->
 <nav class="nav" id="nav">
-  <div class="nav-logo"><div class="nav-dot"></div>KIYU</div>
+  <div class="nav-logo"><div class="nav-dot"></div>kiyu</div>
 </nav>
 
 <!-- HERO -->
 <section class="hero">
 
-  <h1 class="hero-h1">Kiyu.<br><span class="sans">ton record de déconnexion.</span></h1>
+  <h1 class="hero-h1">kiyu.<br><span class="sans">ton record de déconnexion.</span></h1>
   <p class="hero-sub">Pose ton téléphone, défie tes proches.</p>
   <div class="dl-row" style="margin-bottom:10px">
-    <button class="dl lt" onclick="openMd()">
+    <a class="dl lt" href="https://play.google.com/store/apps/details?id=app.yuki.family" target="_blank" rel="noopener">
       <span class="dl-ico"><svg width="16" height="16"><use href="#i-play"/></svg></span>
-      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">Google Play</span></span>
-    </button>
-    <button class="dl lt" onclick="openMd()">
+      <span class="dl-txt"><span class="dl-sm">Disponible sur</span><span class="dl-nm">Google Play</span></span>
+    </a>
+    <a class="dl lt" href="https://beta.kiyu.now" target="_blank" rel="noopener">
       <span class="dl-ico"><svg width="16" height="16"><use href="#i-apple"/></svg></span>
-      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">App Store</span></span>
-    </button>
+      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">iPhone</span></span>
+    </a>
   </div>
   <div class="hero-proof">Gratuit <b>·</b> Aucun abonnement <b>·</b> Aucune donnée vendue</div>
 
@@ -610,41 +553,7 @@ a { color: inherit; text-decoration: none; }
   <div class="hero-phone-wrap">
     <div class="hero-phone" id="hero-phone" data-magnetic>
       <div class="iphone-frame">
-        <div class="iphone-screen">
-          <div class="sc-status">
-            <span class="sc-time">9:41</span>
-            <div class="sc-icons">
-              <div class="sc-signal">
-                <div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div>
-                <div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div>
-              </div>
-              <div class="sc-wifi"></div>
-              <div class="sc-batt"><div class="sc-batt-fill"></div></div>
-            </div>
-          </div>
-          <div class="sc-island"></div>
-          <div class="sc-body" style="display:flex;flex-direction:column;align-items:stretch;padding:14px 18px 10px">
-            <div class="hsc-tag">MON KIYU · MER 13 MAI</div>
-            <div class="hsc-mascot">
-              <div class="hsc-eyes"><div class="hsc-eye"></div><div class="hsc-eye"></div></div>
-              <div class="hsc-mo"></div>
-            </div>
-            <div class="hsc-score" id="hero-score">0h00</div>
-            <div class="hsc-label">MOY 7 JOURS</div>
-            <div class="hsc-sep"></div>
-            <div class="hsc-rows">
-              <div class="hsc-row now"><div class="hsc-d">MER</div><div class="hsc-bar"><div class="hsc-fill" style="width:26%"></div></div><div class="hsc-v">2h53</div></div>
-              <div class="hsc-row"><div class="hsc-d">MAR</div><div class="hsc-bar"><div class="hsc-fill" style="width:60%"></div></div><div class="hsc-v">6h37</div></div>
-              <div class="hsc-row"><div class="hsc-d">LUN</div><div class="hsc-bar"><div class="hsc-fill" style="width:72%"></div></div><div class="hsc-v">8h00</div></div>
-              <div class="hsc-row"><div class="hsc-d">DIM</div><div class="hsc-bar"><div class="hsc-fill" style="width:66%"></div></div><div class="hsc-v">7h18</div></div>
-              <div class="hsc-row"><div class="hsc-d">SAM</div><div class="hsc-bar"><div class="hsc-fill" style="width:71%"></div></div><div class="hsc-v">7h56</div></div>
-            </div>
-          </div>
-          <div class="sc-nav">
-            <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
-            <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
-            <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
-          </div>
+        <div class="iphone-screen shot"><img src="img/kiyu.webp" alt="L'écran principal de kiyu : la mascotte et les 3 chiffres du jour" width="940" height="2034">
         </div>
       </div>
     </div>
@@ -694,173 +603,15 @@ a { color: inherit; text-decoration: none; }
   <div class="steps">
     <div class="step r">
       <div class="step-n">01</div>
-      <div class="step-content"><h3>Ce soir, déconnecte-toi.</h3><p>Kiyu mesure ta plus longue déconnexion d'une traite. En silence, sans rien à activer. C'est automatique.</p></div>
+      <div class="step-content"><h3>Ton kiyu est ton niveau de déconnexion.</h3><p>Prends conscience de ton kiyu : tes déverrouillages, ton temps d'écran et ta plus longue pause sans téléphone.</p></div>
     </div>
     <div class="step r d1">
       <div class="step-n">02</div>
-      <div class="step-content"><h3>À midi, les scores tombent.</h3><p>Chaque jour à midi, le classement se met à jour. Tu vois où tu te situes face à tes amis, aujourd'hui et sur 7 jours.</p></div>
+      <div class="step-content"><h3>Défie tes amis.</h3><p>Crée un défi en 10 secondes et partage le code. Chaque jour, un classement : qui a le mieux décroché ?</p></div>
     </div>
     <div class="step r d2">
       <div class="step-n">03</div>
-      <div class="step-content"><h3>Ton kiyu s'illumine.</h3><p>Ta mascotte grandit avec toi. Chaque nuit sans écran la fait évoluer. Quand tes amis te voient passer Zen, tu n'as plus envie de t'arrêter.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- STAT BAND -->
-<div class="stat-band">
-  <div class="stat-band-inner r">
-    <div class="sb-pre">Utilisateurs Kiyu · bêta 2026</div>
-    <div class="sb-num">+47<em>min</em></div>
-    <p class="sb-text">de déconnexion supplémentaire par nuit.<br>En moyenne, après 30 jours.</p>
-    <div class="sb-src">DONNÉES INTERNES KIYU</div>
-  </div>
-</div>
-
-<!-- INTERACTIVE MASCOT SLIDER -->
-<section class="mi-sec" id="mascot">
-  <div class="mi-inner">
-    <div class="sec-eyebrow r">Ta mascotte</div>
-    <h2 class="sec-h2 r d1">Ta mascotte évolue<br><b>avec ta pause.</b></h2>
-    <p class="sec-sub r d2" style="font-size:15px;color:var(--soft);line-height:1.7;margin-top:16px">Combien de temps as-tu posé ton téléphone sans le reprendre ? Ça, c'est ton score.</p>
-    <div class="mi-stage r d2">
-      <div class="mi-orb-wrap">
-        <div class="mi-crown-wrap" id="mi-crown"><svg width="22" height="22"><use href="#i-crown"/></svg></div>
-        <div class="mi-orb" id="mi-orb">
-          <div class="mi-eyes"><div class="mi-eye" id="mi-el"></div><div class="mi-eye" id="mi-er"></div></div>
-          <div class="mi-mouth" id="mi-mo"></div>
-        </div>
-      </div>
-      <div>
-        <div class="mi-info-name" id="mi-name">Zen</div>
-        <div class="mi-info-dur" id="mi-dur">8H34</div>
-      </div>
-    </div>
-    <div class="mi-slider-wrap r d3">
-      <input type="range" min="0" max="720" value="514" class="mi-slider" id="mi-slider">
-      <div class="mi-scale"><span>0h</span><span>3h</span><span>6h</span><span>8h</span><span>10h</span><span>12h</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- STICKY PHONE SCROLL -->
-<section class="sticky-sec" id="app">
-  <div class="sticky-inner">
-    <!-- Left text panels -->
-    <div class="sticky-panels" id="sticky-panels">
-      <div class="sticky-panel active" data-panel="0">
-        <div class="sp-n">01 · Mon Kiyu</div>
-        <h3 class="sp-title">Ta déconnexion,<br>mesurée chaque jour.</h3>
-        <p class="sp-desc">Kiyu enregistre ta plus longue pause sans écran d'une traite. En silence, sans rien à activer. Le score tombe à midi.</p>
-      </div>
-      <div class="sticky-panel" data-panel="1">
-        <div class="sp-n">02 · Défis</div>
-        <h3 class="sp-title">Le classement<br>entre amis.</h3>
-        <p class="sp-desc">Chaque jour à midi, ton score rejoint le classement de ton groupe. Tu vois exactement où tu te situes face aux autres.</p>
-      </div>
-      <div class="sticky-panel" data-panel="2">
-        <div class="sp-n">03 · Profil</div>
-        <h3 class="sp-title">Ta progression<br>dans le temps.</h3>
-        <p class="sp-desc">Record personnel, moyenne sur 7 jours, jours joués. Ton historique complet, d'un coup d'œil.</p>
-      </div>
-    </div>
-
-    <!-- Right: sticky phone -->
-    <div class="sticky-phone-col">
-      <div class="sticky-phone-frame" data-magnetic>
-        <div class="iphone-frame">
-          <div class="iphone-screen" style="position:relative">
-
-            <!-- Screen 0: Mon Kiyu -->
-            <div class="sp-sc active" id="sp-0">
-              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
-              <div class="sc-island"></div>
-              <div class="sc-body">
-                <div class="sc-mascot"><div class="sc-m-eyes"><div class="sc-m-eye"></div><div class="sc-m-eye"></div></div><div class="sc-m-mo"></div></div>
-                <div class="sc-score">7h34</div>
-                <div class="sc-score-sub">MOY 7J</div>
-                <div class="sc-hist">
-                  <div class="sc-row today"><div class="sc-row-d">MER 13</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:26%"></div></div><div class="sc-row-v">2h53</div></div>
-                  <div class="sc-row"><div class="sc-row-d">MAR 12</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:60%"></div></div><div class="sc-row-v">6h37</div></div>
-                  <div class="sc-row"><div class="sc-row-d">LUN 11</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:72%"></div></div><div class="sc-row-v">8h00</div></div>
-                  <div class="sc-row"><div class="sc-row-d">DIM 10</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:66%"></div></div><div class="sc-row-v">7h18</div></div>
-                  <div class="sc-row"><div class="sc-row-d">SAM 9</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:71%"></div></div><div class="sc-row-v">7h56</div></div>
-                  <div class="sc-row"><div class="sc-row-d">VEN 8</div><div class="sc-row-bar"><div class="sc-row-fill" style="width:73%"></div></div><div class="sc-row-v">8h06</div></div>
-                </div>
-              </div>
-              <div class="sc-nav">
-                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
-              </div>
-            </div>
-
-            <!-- Screen 1: Défis -->
-            <div class="sp-sc" id="sp-1">
-              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
-              <div class="sc-island"></div>
-              <div class="sc-body">
-                <div class="sc-eyebrow">DÉFIS</div>
-                <div class="sc-rank-big">13 <span style="font-size:18px;font-weight:300;color:var(--soft)">/16</span></div>
-                <div class="sc-rank-sub">joueurs dans ton groupe</div>
-                <div class="sc-tabs"><div class="sc-tab on">mar. 12/05</div><div class="sc-tab">Moy. 7j</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">1</div><div class="sc-rnk-name">Emma</div><div class="sc-rnk-val">11h50</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">2</div><div class="sc-rnk-name">Lucas</div><div class="sc-rnk-val">10h15</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">3</div><div class="sc-rnk-name">Camille</div><div class="sc-rnk-val">9h54</div></div>
-                <div class="sc-rnk me"><div class="sc-rnk-n">4</div><div class="sc-rnk-name">Marie</div><div class="sc-rnk-val">9h21</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">5</div><div class="sc-rnk-name">Antoine</div><div class="sc-rnk-val">9h05</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">6</div><div class="sc-rnk-name">Léa</div><div class="sc-rnk-val">8h59</div></div>
-                <div class="sc-rnk"><div class="sc-rnk-n">7</div><div class="sc-rnk-name">Hugo</div><div class="sc-rnk-val">8h46</div></div>
-              </div>
-              <div class="sc-nav">
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
-                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
-              </div>
-            </div>
-
-            <!-- Screen 2: Profil -->
-            <div class="sp-sc" id="sp-2">
-              <div class="sc-status"><span class="sc-time">9:41</span><div class="sc-icons"><div class="sc-signal"><div class="sc-bar" style="height:3px;opacity:.35"></div><div class="sc-bar" style="height:5px;opacity:.55"></div><div class="sc-bar" style="height:7px;opacity:.75"></div><div class="sc-bar" style="height:9px"></div></div><div class="sc-wifi"></div><div class="sc-batt"><div class="sc-batt-fill"></div></div></div></div>
-              <div class="sc-island"></div>
-              <div class="sc-body">
-                <div class="sc-av"><div style="display:flex;gap:7px"><div class="sc-av-eye"></div><div class="sc-av-eye"></div></div><div class="sc-av-mo"></div></div>
-                <div class="sc-pseudo">Marie</div>
-                <div class="sc-rank-info">4ème · 9h21 moy</div>
-                <div class="sc-stat-row">
-                  <div class="sc-stat"><div class="v">9h21</div><div class="l">moy 7j</div></div>
-                  <div class="sc-stat"><div class="v">11h02</div><div class="l">record</div></div>
-                  <div class="sc-stat"><div class="v">12 j</div><div class="l">joués</div></div>
-                </div>
-                <div class="sc-item"><span style="display:flex;align-items:center;gap:5px"><svg width="11" height="11"><use href="#i-moon"/></svg>Un kiyu, c'est quoi ?</span><span style="color:var(--soft)">›</span></div>
-                <div style="font-size:8px;font-weight:700;letter-spacing:.14em;color:var(--soft);margin:12px 0 6px">NOTIFICATIONS</div>
-                <div class="sc-item" style="flex-direction:column;align-items:flex-start;gap:3px">
-                  <div style="display:flex;justify-content:space-between;width:100%"><span>Bilan journalier</span><span style="width:28px;height:14px;border-radius:7px;background:var(--green);display:inline-block"></span></div>
-                  <div style="font-size:10px;color:var(--soft)">Chaque jour à 13h30</div>
-                </div>
-              </div>
-              <div class="sc-nav">
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-moon"/></svg></div><div class="sc-nav-lbl">Mon kiyu</div></div>
-                <div class="sc-nav-item"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-trophy"/></svg></div><div class="sc-nav-lbl">Défis</div></div>
-                <div class="sc-nav-item on"><div class="sc-nav-ico"><svg width="16" height="16"><use href="#i-person"/></svg></div><div class="sc-nav-lbl">Profil</div></div>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PULL QUOTE -->
-<section class="quote-sec r">
-  <div class="quote-inner">
-    <span class="quote-mark">"</span>
-    <p class="quote-text">Mon téléphone n'est plus la première chose que je touche le matin. 20 minutes pour moi. Ça a tout changé.</p>
-    <div class="quote-author">
-      <div class="quote-av"><svg width="36" height="36"><use href="#i-person-circle"/></svg></div>
-      <div><div class="quote-name">Emma, 31 ans</div><div class="quote-meta">Bêta Android · Paris</div></div>
+      <div class="step-content"><h3>kiyu change d'humeur.</h3><p>Zen, éveillé ou accro : ta mascotte réagit à ta journée, comparée aux limites que tu t'es fixées. Un coup d'œil suffit.</p></div>
     </div>
   </div>
 </section>
@@ -870,11 +621,12 @@ a { color: inherit; text-decoration: none; }
   <div class="faq-inner">
     <div class="sec-eyebrow r" style="margin-bottom:40px">Questions fréquentes</div>
     <div class="faq r d1">
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Kiyu bloque mes applications ?<span class="faq-ico">+</span></div><div class="faq-a">Non. Kiyu n'interfère avec aucune app. Il observe uniquement la durée de ta plus longue période sans écran, sans rien modifier sur ton téléphone.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Mes données sont-elles partagées ?<span class="faq-ico">+</span></div><div class="faq-a">Seul ton pseudo et ton score (durée de déconnexion) sont envoyés à nos serveurs pour le classement. Aucune app utilisée, aucun contenu. Rien n'est vendu à des tiers.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Comment fonctionne le classement ?<span class="faq-ico">+</span></div><div class="faq-a">Chaque jour à midi, Kiyu enregistre ta plus longue pause sans téléphone des dernières 24h. Ce score rejoint le classement de tes groupes d'amis. Le lendemain à midi, tout repart à zéro.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Ça vide ma batterie ?<span class="faq-ico">+</span></div><div class="faq-a">Non. Kiyu utilise les APIs natives iOS et Android pour lire les stats de temps d'écran, déjà calculées par le système. La consommation additionnelle est négligeable.</div></div>
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">C'est payant ?<span class="faq-ico">+</span></div><div class="faq-a">Gratuit. Pas d'abonnement, pas d'achat in-app, pas de publicité.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">kiyu bloque mes applications ?<span class="faq-ico">+</span></div><div class="faq-a">Non. kiyu ne bloque rien et ne modifie rien sur ton téléphone. Il lit tes chiffres du jour dans le temps d'écran du système, c'est tout.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Qu'est-ce qui est envoyé ?<span class="faq-ico">+</span></div><div class="faq-a">Ton pseudo et tes 3 chiffres par jour (déverrouillages, temps d'écran, plus longue pause), seulement pour les défis que tu as rejoints. Aucune app utilisée, aucun contenu. Pas de compte, pas de pub, rien n'est vendu.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Pourquoi l'iPhone demande d'enregistrer l'écran ?<span class="faq-ico">+</span></div><div class="faq-a">Sur iPhone, Apple garde les chiffres du temps d'écran à l'abri, même de kiyu. Pour les envoyer à tes défis, kiyu les lit à l'écran pendant une seconde, avec ton accord à chaque envoi. Rien n'est filmé ni conservé.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Comment fonctionne le classement ?<span class="faq-ico">+</span></div><div class="faq-a">Écran et déverrouillages : la journée va de minuit à minuit. Pause : elle compte pour le jour où tu as posé ton téléphone et se fige le lendemain à midi. Même chiffre, même rang.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Ça vide ma batterie ?<span class="faq-ico">+</span></div><div class="faq-a">Non. kiyu lit des chiffres déjà calculés par le système. La consommation est négligeable.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">C'est payant ?<span class="faq-ico">+</span></div><div class="faq-a">Gratuit. Pas d'abonnement, pas d'achat intégré, pas de publicité.</div></div>
     </div>
   </div>
 </section>
@@ -883,16 +635,16 @@ a { color: inherit; text-decoration: none; }
 <section class="cta-sec" id="dl">
   <div class="r">
     <h2 class="cta-h">Ce soir,<br><span class="sans">pose ton téléphone.</span></h2>
-    <p class="cta-sub">Demain à midi, découvre ton kiyu.</p>
+    <p class="cta-sub">Lance ton premier défi et vois qui tient le mieux.</p>
     <div class="dl-row cta-dl" style="margin-bottom:16px">
-      <button class="dl lt" onclick="openMd()">
-        <span class="dl-ico"><svg width="16" height="16"><use href="#i-play"/></svg></span>
-        <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">Google Play</span></span>
-      </button>
-      <button class="dl lt" onclick="openMd()">
-        <span class="dl-ico"><svg width="16" height="16"><use href="#i-apple"/></svg></span>
-        <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">App Store</span></span>
-      </button>
+      <a class="dl lt" href="https://play.google.com/store/apps/details?id=app.yuki.family" target="_blank" rel="noopener">
+      <span class="dl-ico"><svg width="16" height="16"><use href="#i-play"/></svg></span>
+      <span class="dl-txt"><span class="dl-sm">Disponible sur</span><span class="dl-nm">Google Play</span></span>
+    </a>
+      <a class="dl lt" href="https://beta.kiyu.now" target="_blank" rel="noopener">
+      <span class="dl-ico"><svg width="16" height="16"><use href="#i-apple"/></svg></span>
+      <span class="dl-txt"><span class="dl-sm">Bêta sur</span><span class="dl-nm">iPhone</span></span>
+    </a>
     </div>
     <div class="cta-note">GRATUIT · SANS ENGAGEMENT</div>
   </div>
@@ -900,11 +652,13 @@ a { color: inherit; text-decoration: none; }
 
 <!-- FOOTER -->
 <footer class="footer">
-  <div class="foot-logo"><div class="nav-dot" style="background:rgba(255,255,255,.2)"></div>KIYU</div>
+  <div class="foot-logo"><div class="nav-dot" style="background:rgba(255,255,255,.2)"></div>kiyu</div>
   <div class="foot-links">
-    <a href="mailto:contact@kiyu.now">Contact</a>
+    <a href="mailto:hello@kiyu.now">Contact</a>
+    <a href="confidentialite.html">Confidentialité</a>
+    <a href="mentions-legales.html">Mentions légales</a>
   </div>
-  <div class="foot-copy">© 2026 Kiyu</div>
+  <div class="foot-copy">© 2026 kiyu</div>
 </footer>
 
 <script>
@@ -972,11 +726,10 @@ document.querySelectorAll('[data-count]').forEach(el => nmObs.observe(el));
 
 /* ── INTERACTIVE MASCOT SLIDER ────────────────────────────────────────────── */
 const LEVELS = [
-  { name:'Endormi', max:180,  c1:'#C0C8D8', c2:'#8A92A8', ec:'#505A72', glow:'rgba(138,146,168,.15)', eyes:'closed', mouth:'flat' },
-  { name:'Fatigué', max:360,  c1:'#B8D0E8', c2:'#80A8C8', ec:'#2E6080', glow:'rgba(128,168,200,.18)', eyes:'normal', mouth:'small' },
-  { name:'Calme',   max:480,  c1:'#A8D8B8', c2:'#6AB886', ec:'#1E6040', glow:'rgba(106,184,134,.2)',  eyes:'normal', mouth:'normal' },
-  { name:'Zen',     max:600,  c1:'#88D898', c2:'#44B060', ec:'#0E5028', glow:'rgba(68,176,96,.25)',   eyes:'happy',  mouth:'normal' },
-  { name:'Légende', max:720,  c1:'#ECD870', c2:'#C4A020', ec:'#5A3800', glow:'rgba(196,160,32,.28)', eyes:'happy',  mouth:'big',   crown:true },
+  // Mêmes humeurs et couleurs que l'app (limite d'écran de 4 h : zen < 70 %, accro > 100 %)
+  { name:'Zen',     max:168, c1:'#E8F4F8', c2:'#B8D4E8', ec:'#1F5A82', glow:'rgba(127,179,213,.25)', eyes:'happy',  mouth:'normal' },
+  { name:'Éveillé', max:240, c1:'#FFF4E6', c2:'#FFD9A8', ec:'#8B5E00', glow:'rgba(255,183,77,.25)',  eyes:'normal', mouth:'small' },
+  { name:'Accro',   max:361, c1:'#EDEBE6', c2:'#C9C6BC', ec:'#55534E', glow:'rgba(169,166,156,.25)', eyes:'closed', mouth:'flat' },
 ];
 const miOrb = document.getElementById('mi-orb');
 const miEL = document.getElementById('mi-el');
@@ -993,7 +746,7 @@ function applyLevel(val) {
   miOrb.style.background = `radial-gradient(circle at 36% 28%, ${lvl.c1}, ${lvl.c2})`;
   miOrb.style.boxShadow = `0 8px 40px ${lvl.glow}, 0 0 0 16px ${lvl.glow}`;
   miName.textContent = lvl.name;
-  miDur.textContent = `${h}H${m.toString().padStart(2,'0')}`;
+  miDur.textContent = `${h}H${m.toString().padStart(2,'0')} D'ÉCRAN`;
   miCrown.classList.toggle('show', !!lvl.crown);
   // Eyes
   const ew = lvl.eyes === 'closed' ? '12px' : '11px';
@@ -1008,11 +761,14 @@ function applyLevel(val) {
   miMo.style.borderTopStyle = lvl.mouth === 'flat' ? 'solid' : 'none';
   miMo.style.borderBottomStyle = lvl.mouth === 'flat' ? 'none' : 'solid';
   // Slider track fill
-  const pct = (val / 720 * 100).toFixed(1);
+  const pct = (val / 360 * 100).toFixed(1);
   miSlider.style.setProperty('--pct', pct + '%');
 }
-miSlider.addEventListener('input', e => applyLevel(parseInt(e.target.value)));
-applyLevel(514); // Initial: Zen
+// Section mascotte retirée du site (2026-11-23) : rien à faire sans elle.
+if (miSlider) {
+  miSlider.addEventListener('input', e => applyLevel(parseInt(e.target.value)));
+  applyLevel(110); // départ : zen
+}
 
 /* ── HERO PHONE PARALLAX ──────────────────────────────────────────────────── */
 const heroPhone = document.getElementById('hero-phone');
@@ -1094,45 +850,6 @@ if (window.matchMedia('(pointer:fine)').matches) {
   }, { threshold: 0.4 });
   panels.forEach(p => panObs.observe(p));
 })();
-
-/* ── MODAL & WAITLIST ─────────────────────────────────────────────────────── */
-function openMd() {
-  document.getElementById('modal-bd').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => document.getElementById('modal-email').focus(), 320);
-}
-function closeMd(e) {
-  if (e && e.target !== document.getElementById('modal-bd') && !e.target.classList.contains('modal-x')) return;
-  document.getElementById('modal-bd').classList.remove('open');
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { document.getElementById('modal-bd').classList.remove('open'); document.body.style.overflow = ''; }});
-
-function postEmail(email) {
-  return fetch('https://formspree.io/f/xojrbzkl', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({ email })
-  });
-}
-function submitModal() {
-  const input = document.getElementById('modal-email');
-  const email = input.value.trim();
-  if (!email || !email.includes('@')) { input.style.borderColor = '#FF3B30'; setTimeout(() => input.style.borderColor = '', 800); input.focus(); return; }
-  postEmail(email).catch(() => {});
-  document.getElementById('modal-form').style.display = 'none';
-  document.getElementById('modal-ok').style.display = 'block';
-}
-function submitCtaWl() {
-  const input = document.getElementById('cta-wl-input');
-  const email = input.value.trim();
-  if (!email || !email.includes('@')) { input.style.borderColor = 'rgba(255,59,48,.8)'; setTimeout(() => input.style.borderColor = '', 800); input.focus(); return; }
-  postEmail(email).catch(() => {});
-  document.getElementById('cta-wl-row').style.display = 'none';
-  document.getElementById('cta-wl-ok').style.display = 'block';
-}
-document.getElementById('modal-email')?.addEventListener('keydown', e => { if (e.key === 'Enter') submitModal(); });
-document.getElementById('cta-wl-input')?.addEventListener('keydown', e => { if (e.key === 'Enter') submitCtaWl(); });
 
 /* ── FAQ ──────────────────────────────────────────────────────────────────── */
 function toggleFaq(btn) {
